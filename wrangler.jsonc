@@ -6,7 +6,7 @@
   // decision log; docs/architecture.md explains the ones a reader needs.
   // Your Worker's name, and the first part of its workers.dev address. Deliberately not the name of
   // the maintainers' own Workers.
-  "name": "lifters-ledger",
+  "name": "openiron",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-27",
   // CIMD fetches client metadata documents from client-chosen URLs; this flag stops those
@@ -22,7 +22,7 @@
   "vars": {
     // Canonical origin: the OAuth issuer, and the MCP resource is ${PUBLIC_ORIGIN}/mcp. Every
     // request to any other origin is refused, so set this to the address the Worker is served at
-    // before you deploy, e.g. "https://lifters-ledger.<your-subdomain>.workers.dev".
+    // before you deploy, e.g. "https://openiron.<your-subdomain>.workers.dev".
     "PUBLIC_ORIGIN": "http://localhost:8787"
   },
   // GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET come from your Google Cloud OAuth client.

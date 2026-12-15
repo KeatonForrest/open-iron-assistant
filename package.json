@@ -1,7 +1,7 @@
 {
-  "name": "lifters-ledger",
-  "version": "0.1.0",
-  "description": "Lifters Ledger: a strength-training record that lifters use through their AI assistant, served as a remote MCP server on Cloudflare Workers.",
+  "name": "openiron",
+  "version": "0.2.0",
+  "description": "Open Iron, the open-source code behind Lifters Ledger: a strength-training record that lifters use through their AI assistant, served as a remote MCP server on Cloudflare Workers.",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",

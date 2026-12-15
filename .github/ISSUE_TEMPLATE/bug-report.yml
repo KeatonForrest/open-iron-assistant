@@ -1,5 +1,5 @@
 name: Bug report
-description: Something Lifters Ledger did wrong or failed to do.
+description: Something Open Iron did wrong or failed to do.
 labels: ["bug"]
 body:
   - type: markdown

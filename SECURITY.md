@@ -21,7 +21,7 @@ A useful report has:
 
 ## What to expect
 
-Lifters Ledger has one maintainer, so these are aims, not guarantees:
+Open Iron has one maintainer, so these are aims, not guarantees:
 
 - We aim to acknowledge a report within 7 days and to tell you whether we can reproduce it.
 - We'll keep you informed while we work on a fix, and agree a disclosure date with you. 90 days

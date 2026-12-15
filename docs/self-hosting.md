@@ -1,6 +1,6 @@
-# Self-hosting Lifters Ledger
+# Self-hosting Open Iron
 
-This guide takes you from a fresh clone to your own copy of Lifters Ledger on your Cloudflare
+This guide takes you from a fresh clone to your own copy of Open Iron on your Cloudflare
 account, signed in with your own Google OAuth client and connected to your assistant. You need
 nothing from the maintainers. Your copy is operated by you: you hold its data and decide who can
 sign in.
@@ -26,8 +26,8 @@ Contents: [What you need](#what-you-need) · [1. Run it locally](#1-run-it-local
 ## 1. Run it locally
 
 ```sh
-git clone <this repository's URL> lifters-ledger
-cd lifters-ledger
+git clone <this repository's URL> openiron
+cd openiron
 pnpm install
 pnpm check            # typecheck and every test, in the Workers runtime; needs no secrets
 ```
@@ -71,7 +71,7 @@ assistant, deploy it (step 3).
 
 ## 2. Create a Google OAuth client
 
-Lifters Ledger asks Google only for the `openid email profile` scopes, to learn who is signing in.
+Open Iron asks Google only for the `openid email profile` scopes, to learn who is signing in.
 In [Google Cloud Console](https://console.cloud.google.com/):
 
 1. Create a project (or pick one).
@@ -117,15 +117,15 @@ Each command prints an ID (and may offer to add it to `wrangler.jsonc` for you).
 created.)
 
 **Set the public address.** Your Worker will be served at
-`https://lifters-ledger.<your-workers-subdomain>.workers.dev`. Your workers.dev subdomain is shown in
+`https://openiron.<your-workers-subdomain>.workers.dev`. Your workers.dev subdomain is shown in
 the Cloudflare dashboard under **Workers & Pages**. Put that address, with no trailing slash, in
 `wrangler.jsonc`:
 
 ```jsonc
-"vars": { "PUBLIC_ORIGIN": "https://lifters-ledger.<your-workers-subdomain>.workers.dev" }
+"vars": { "PUBLIC_ORIGIN": "https://openiron.<your-workers-subdomain>.workers.dev" }
 ```
 
-Add `https://lifters-ledger.<your-workers-subdomain>.workers.dev/callback` to your Google client's
+Add `https://openiron.<your-workers-subdomain>.workers.dev/callback` to your Google client's
 redirect URIs (step 2.4). If you change the Worker's `name` in `wrangler.jsonc`, the address
 changes with it. Never give it the name of a Worker that already exists in your account: a deploy
 replaces that Worker's code and bindings.

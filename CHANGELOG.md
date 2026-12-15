@@ -1,7 +1,17 @@
 # Changelog
 
-Notable changes to Lifters Ledger. Versions follow [Semantic Versioning](https://semver.org/);
+Notable changes to Open Iron. Versions follow [Semantic Versioning](https://semver.org/);
 before 1.0, a minor version may break things, and the entry says how.
+
+## 0.2.0
+
+The project is now called Open Iron. Lifters Ledger stays the name of the maintainer's hosted
+copy, and the code still uses it on its sign-in pages and to assistants. No code changes.
+
+- **Breaking for an existing deployment:** the package and the example Worker in `wrangler.jsonc`
+  are now named `openiron` (were `lifters-ledger`). If you deployed 0.1.0, keep your Worker's
+  `name` when you merge this release, or `pnpm run deploy` creates a second Worker at a new
+  address.
 
 ## 0.1.0
 
