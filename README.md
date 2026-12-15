@@ -1,10 +1,10 @@
-# Open Iron
+# Open Iron Assistant
 
-Open Iron is the open-source code behind **Lifters Ledger** (by Knurling), a strength-training
-record that you use through your AI assistant. It has no app of its own: it is a remote
-[MCP](https://modelcontextprotocol.io/) server, and the assistant calls it. "Bench 225 for 8, 8, 7"
-becomes three typed sets with a receipt. The record, not the conversation, is the source of
-truth: the assistant interprets what you say, and the server checks it, applies the rules and
+Open Iron Assistant is the open-source code behind **Lifters Ledger** (by Knurling), a
+strength-training record that you use through your AI assistant. It has no app of its own: it is
+a remote [MCP](https://modelcontextprotocol.io/) server, and the assistant calls it. "Bench 225 for
+8, 8, 7" becomes three typed sets with a receipt. The record, not the conversation, is the source
+of truth: the assistant interprets what you say, and the server checks it, applies the rules and
 stores the facts.
 
 - **Status:** early. One maintainer runs a hosted copy for invited lifters and develops it here.
@@ -16,7 +16,7 @@ stores the facts.
 ## The problem it solves
 
 An assistant can talk about training, but a conversation is a poor place to keep it: it forgets,
-it guesses, and it can report a save that never happened. Open Iron gives the assistant a
+it guesses, and it can report a save that never happened. Open Iron Assistant gives the assistant a
 place to put sets that is exact and durable, and a set of rules it can't talk its way around:
 
 - A set is saved only when the server commits it, and the assistant gets a receipt to quote.
@@ -41,7 +41,7 @@ voiding a set, deleting the account).
 | History | `workout_history`, `training_summary`, `operation_get` | Past workouts, what recent training adds up to (from logged sets only), and "did that save?" |
 | Account | `account_export`, `account_delete_preview`, `account_delete` | Export everything stored; delete the account in two confirmed steps |
 
-Where the assistant supports [MCP Apps](https://modelcontextprotocol.io/), Open Iron also
+Where the assistant supports [MCP Apps](https://modelcontextprotocol.io/), Open Iron Assistant also
 shows small cards in the chat: today's workout, the set just saved or corrected, a finished
 workout, alternatives, history and a program preview. Taps on a card call the same tools.
 
@@ -84,7 +84,7 @@ The maintainer runs a hosted copy, Lifters Ledger, at `https://liftersledger.knu
 **Access is by invitation only,** for people the maintainer knows: an account whose email is not
 on the invite list cannot sign in, and nothing else in this repository changes that. There is no
 request form.
-To use Open Iron yourself, fork this repository and run your own copy
+To use Open Iron Assistant yourself, fork this repository and run your own copy
 ([Self-hosting](#self-hosting)).
 
 The hosted instance is operated by Keaton Forrest (Knurling). A copy you run yourself is operated
@@ -179,8 +179,8 @@ Forks are welcome under the license.
 
 ## Built with AI assistance
 
-Open Iron is developed with AI assistance: much of its code and documentation is written by
-AI coding agents (Anthropic's Claude) working under the maintainer's direction. The maintainer
+Open Iron Assistant is developed with AI assistance: much of its code and documentation is
+written by AI coding agents (Anthropic's Claude) working under the maintainer's direction. The maintainer
 sets the requirements, makes the product and design decisions, and decides what is released.
 Every change has to pass the full test suite, and the project's safety checks are themselves
 tested by breaking them on purpose (`pnpm breakage`).

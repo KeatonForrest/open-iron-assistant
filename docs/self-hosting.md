@@ -1,6 +1,6 @@
-# Self-hosting Open Iron
+# Self-hosting Open Iron Assistant
 
-This guide takes you from a fresh clone to your own copy of Open Iron on your Cloudflare
+This guide takes you from a fresh clone to your own copy of Open Iron Assistant on your Cloudflare
 account, signed in with your own Google OAuth client and connected to your assistant. You need
 nothing from the maintainers. Your copy is operated by you: you hold its data and decide who can
 sign in.
@@ -71,7 +71,8 @@ assistant, deploy it (step 3).
 
 ## 2. Create a Google OAuth client
 
-Open Iron asks Google only for the `openid email profile` scopes, to learn who is signing in.
+Open Iron Assistant asks Google only for the `openid email profile` scopes, to learn who is
+signing in.
 In [Google Cloud Console](https://console.cloud.google.com/):
 
 1. Create a project (or pick one).

@@ -1,6 +1,6 @@
 # Architecture
 
-How Open Iron is put together, and why. For what the words mean (set, occurrence, receipt,
+How Open Iron Assistant is put together, and why. For what the words mean (set, occurrence, receipt,
 program version...), see [GLOSSARY.md](../GLOSSARY.md). To run it, see
 [self-hosting.md](self-hosting.md).
 
@@ -119,7 +119,7 @@ needs, and the decisions a reader is likely to meet are summarized here.
 | D-12 | Substitution: hard filters first, then weighted ranking |
 | D-13, D-16 | Programs as immutable versions, workouts in rotation, one open program workout at a time |
 | D-17, D-24, D-43 | Security hardening before wider access: per-request access checks, the email stored only as an HMAC, rate limits, a daily write budget, a token-endpoint check on client names, no per-version preview addresses |
-| D-20 | The hosted product is called "Lifters Ledger" in full wherever a person reads it (the code says so too; the open-source project is Open Iron); `ledger` stays as an identifier (the OAuth scope, folder and database names) |
+| D-20 | The hosted product is called "Lifters Ledger" in full wherever a person reads it (the code says so too; the open-source project is Open Iron Assistant); `ledger` stays as an identifier (the OAuth scope, folder and database names) |
 | D-21 | One canonical origin per deployment |
 | D-23, D-32, D-37 | Cards in the conversation (MCP Apps): one module per card kind in `widgets/kinds/` |
 | D-27, D-29, D-31 | A generated plan fits its stated time; a guided first run through setup steps in tool results; the lifter's own stated starting weights |

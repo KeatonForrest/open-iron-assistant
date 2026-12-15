@@ -1,6 +1,6 @@
 # Contributing
 
-Open Iron is open source, but not open to outside code contributions. One maintainer
+Open Iron Assistant is open source, but not open to outside code contributions. One maintainer
 develops it and runs a hosted copy from it, and keeping every change in one pair of hands is
 what makes that workable. Pull requests from outside the project can't be opened here.
 

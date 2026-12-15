@@ -1,7 +1,14 @@
 # Changelog
 
-Notable changes to Open Iron. Versions follow [Semantic Versioning](https://semver.org/);
+Notable changes to Open Iron Assistant. Versions follow [Semantic Versioning](https://semver.org/);
 before 1.0, a minor version may break things, and the entry says how.
+
+## 0.3.0
+
+The project is now called Open Iron Assistant, and the repository moved to
+`github.com/KeatonForrest/open-iron-assistant` (the old address forwards). Lifters Ledger stays
+the name of the maintainer's hosted copy and of what the code shows. No code changes; the package
+and the example Worker keep the name `openiron`.
 
 ## 0.2.0
 
