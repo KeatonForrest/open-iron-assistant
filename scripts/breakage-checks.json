@@ -1,0 +1,1918 @@
+[
+  {
+    "id": "sub-equipment-filter",
+    "safeguard": "Substitution only offers what the lifter's equipment allows",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "(req.availableEquipment ? c.equipment.every((item) => req.availableEquipment!.has(item)) : ",
+    "replace": "(req.availableEquipment ? true : ",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-discomfort-filter",
+    "safeguard": "On discomfort, skip lifts with the same pattern and implement family",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "(req.reason !== \"discomfort\" || !(",
+    "replace": "(true || !(",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-same-setup-filter",
+    "safeguard": "When the equipment is the problem, skip lifts that need the same whole setup",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "(req.reason !== \"equipment\" || !o.equipment",
+    "replace": "(true || !o.equipment",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-strength-specificity",
+    "safeguard": "Implement fit counts for a strength goal",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "const equipment = req.goal !== \"strength\" ? 1",
+    "replace": "const equipment = true ? 1",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-size-neutral-machines",
+    "safeguard": "Machines and free weights are equivalent for size (C-SUB-01)",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "const equipment = req.goal !== \"strength\" ? 1",
+    "replace": "const equipment = false ? 1",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-history-bonus",
+    "safeguard": "The lifter's own history ranks slightly higher",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "const HISTORY_BONUS = 3;",
+    "replace": "const HISTORY_BONUS = 0;",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-usage-tenant-scoped",
+    "safeguard": "exerciseUsage only counts the caller's own sessions",
+    "file": "src/storage/workouts.ts",
+    "find": "WHERE o.user_id = ? AND EXISTS",
+    "replace": "WHERE ? IS NOT NULL AND EXISTS",
+    "test": "test/exercise-tools.test.ts"
+  },
+  {
+    "id": "sub-profile-exclusions",
+    "safeguard": "exercise_substitute honours the profile's excluded exercises",
+    "file": "src/mcp/tools/exercises.ts",
+    "find": "new Set([...(prefs.excluded_exercises ?? []), ...(args.exclude_exercise_ids",
+    "replace": "new Set([...(args.exclude_exercise_ids",
+    "test": "test/exercise-tools.test.ts"
+  },
+  {
+    "id": "cat-generic-tbar-alias",
+    "safeguard": "A generic name ('T-Bar Row') is never an exact alias (D-10 alias rule)",
+    "file": "src/domain/catalog/entries/back.ts",
+    "find": "name: \"Unsupported T-Bar Row\",",
+    "replace": "name: \"T-Bar Row\",",
+    "test": "test/catalog.test.ts"
+  },
+  {
+    "id": "cat-typo-session-resolve",
+    "safeguard": "Session context never resolves a typo; only a name every word of which matches",
+    "file": "src/domain/catalog/index.ts",
+    "find": "s.containsQuery && ctx.sessionExerciseIds",
+    "replace": "ctx.sessionExerciseIds",
+    "test": "test/catalog.test.ts"
+  },
+  {
+    "id": "prog-activation-token",
+    "safeguard": "program_activate consumes the preview's own single-use token (confirmations.consume)",
+    "file": "src/storage/confirmations.ts",
+    "find": "WHERE token_hash = ? AND user_id = ? AND intent = ? AND consumed_at IS NULL AND expires_at > ?",
+    "replace": "WHERE (? IS NOT NULL OR token_hash = token_hash) AND user_id = ? AND intent = ? AND consumed_at IS NULL AND expires_at > ?",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prog-cas-precheck",
+    "safeguard": "Activation compare-and-swaps the expected active version",
+    "file": "src/storage/programs.ts",
+    "find": "if (currentVersion !== input.expected_active_version_id)",
+    "replace": "if (false)",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prog-last-performance-scoped",
+    "safeguard": "Start guidance uses only the lifter's own last sets",
+    "file": "src/storage/programs.ts",
+    "find": "WHERE s.user_id = ? AND s.voided = 0",
+    "replace": "WHERE ? IS NOT NULL AND s.voided = 0",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prog-start-guide-unread",
+    "safeguard": "Start guidance never claims 'no history' for an exercise whose history was not read",
+    "file": "src/storage/programs.ts",
+    "find": "    if (!read.has(exerciseId)) throw new Error(`startGuide: history for ${exerciseId} was not read`);\n",
+    "replace": "",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prog-warmups-not-work",
+    "safeguard": "Warm-ups don't count as work sets against the prescription",
+    "file": "src/domain/work-sets.ts",
+    "find": "export const WORK_SET_TYPES = [\"working\", \"top\", \"backoff\", \"amrap\", \"failure\"] as const",
+    "replace": "export const WORK_SET_TYPES = [\"working\", \"top\", \"backoff\", \"amrap\", \"failure\", \"warmup\"] as const",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "work-set-must-be-completed",
+    "safeguard": "A set that wasn't completed, or was voided, doesn't count toward a prescription",
+    "file": "src/domain/work-sets.ts",
+    "find": "!set.voided && set.completed && (WORK_SET_TYPES",
+    "replace": "(WORK_SET_TYPES",
+    "test": "test/work-sets.test.ts"
+  },
+  {
+    "id": "work-shortfall-per-slot",
+    "safeguard": "Extra sets on one exercise don't hide a shortfall on another when a workout is finished",
+    "file": "src/domain/work-sets.ts",
+    "find": "logged += Math.min(p.progress.work_sets_logged, p.sets);",
+    "replace": "logged += p.progress.work_sets_logged;",
+    "test": "test/work-sets.test.ts"
+  },
+  {
+    "id": "prog-swap-keeps-slot",
+    "safeguard": "workout_swap_exercise keeps the prescribed slot",
+    "file": "src/storage/workouts.ts",
+    "find": "const slotId = original.prescribed?.slot_id ?? null;",
+    "replace": "const slotId = null;",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prog-one-open-workout",
+    "safeguard": "One program workout open at a time (precheck and guarded statement removed together)",
+    "file": "src/storage/workouts.ts",
+    "find": [
+      "if (open) return fail(",
+      "guarded: [db.prepare(`UPDATE account SET id = id WHERE id = ? AND NOT EXISTS (${OPEN_PROGRAM_SESSION_SQL})`).bind(userId, userId)],"
+    ],
+    "replace": [
+      "if (false) return fail(",
+      "guarded: [],"
+    ],
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prog-completion-warning",
+    "safeguard": "Completing short of the prescription warns and suggests partial",
+    "file": "src/storage/workouts.ts",
+    "find": "if (short > 0) warnings.push(",
+    "replace": "if (false) warnings.push(",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "session-version-guard",
+    "safeguard": "Of two changes to a workout made against the same version, only one commits (every kind of change, finishing included)",
+    "file": "src/storage/workouts.ts",
+    "find": "const where = `WHERE user_id = ? AND id = ? AND version = ?",
+    "replace": "const where = `WHERE user_id = ? AND id = ? AND ? IS NOT NULL",
+    "test": "test/workout-tools.test.ts"
+  },
+  {
+    "id": "session-closed-refused",
+    "safeguard": "A finished workout refuses new sets, a swap or a second finish, and says it is finished",
+    "file": "src/storage/workouts.ts",
+    "find": "if (mustBeOpen && session.status !== \"in_progress\")",
+    "replace": "if (mustBeOpen && session.status === \"no such status\")",
+    "test": "test/workout-tools.test.ts"
+  },
+  {
+    "id": "prog-rotation",
+    "safeguard": "The next workout is the template after the last one started",
+    "file": "src/storage/programs.ts",
+    "find": "const ordinal = last ? (last.ordinal % n) + 1 : 1;",
+    "replace": "const ordinal = 1;",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "gen-weekly-cap",
+    "safeguard": "Generator respects the 16-set weekly cap",
+    "file": "src/domain/program/generate.ts",
+    "find": "if (!over) break;",
+    "replace": "break;",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-beginner-skill",
+    "safeguard": "Beginners don't get high-skill lifts unless they asked for them",
+    "file": "src/domain/program/generate.ts",
+    "find": "beginner: boolean) => !beginner || e.technical_demand !== \"high\" || input.preferredIds.has(e.id);",
+    "replace": "beginner: boolean) => true;",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-low-volume-set-cap",
+    "safeguard": "low_volume_high_effort caps sets per exercise at 2",
+    "file": "src/domain/program/policies.ts",
+    "find": "    max_sets_per_exercise: 2,",
+    "replace": "    max_sets_per_exercise: 5,",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-time-budget",
+    "safeguard": "The time budget drops accessories to fit",
+    "file": "src/domain/program/generate.ts",
+    "find": "while (estimateMinutes(t) > minutes) {",
+    "replace": "while (false) {",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "sec-allowlist-gate",
+    "safeguard": "Every /mcp request and tool call re-checks the allowlist via accessState (D-17 M1)",
+    "file": "src/storage/account.ts",
+    "find": "if (allowedMacs && (row.allowlist_mac === null || !allowedMacs.has(row.allowlist_mac))) return \"not_allowed\";",
+    "replace": "",
+    "test": "test/oauth-flow.test.ts"
+  },
+  {
+    "id": "sec-revoke-on-refusal",
+    "safeguard": "A refused user's grants are revoked (D-17 M1)",
+    "file": "src/index.ts",
+    "find": ": revokeAccess(userId));",
+    "replace": ": Promise.resolve());",
+    "test": "test/oauth-flow.test.ts"
+  },
+  {
+    "id": "sec-dcr-redirect",
+    "safeguard": "Self-registered clients may only redirect to allowlisted hosts (D-17 L2)",
+    "file": "src/auth/authorize.ts",
+    "find": "!authRequest.clientId.startsWith(\"https://\") && !trustedRedirect(authRequest.redirectUri)",
+    "replace": "false",
+    "test": "test/oauth-flow.test.ts"
+  },
+  {
+    "id": "sec-purge-grace-period",
+    "safeguard": "Closed accounts are purged only after the 7-day grace period (D-17 M2): the daily job's selection and the purge's own re-check (D-24) removed together",
+    "file": "src/storage/account.ts",
+    "find": [
+      "WHERE deleted_at IS NOT NULL AND purge_after <= ? ORDER BY",
+      "deleted_at IS NOT NULL AND purge_after <= ?)\""
+    ],
+    "replace": [
+      "WHERE deleted_at IS NOT NULL AND ? IS NOT NULL ORDER BY",
+      "deleted_at IS NOT NULL AND ? IS NOT NULL)\""
+    ],
+    "test": "test/account-tools.test.ts"
+  },
+  {
+    "id": "sec-bad-token-keeps-account",
+    "safeguard": "A stale or wrong confirmation token doesn't close the account",
+    "file": "src/storage/account.ts",
+    "find": "\" AND deleted_at IS NULL AND changes() = 1\"",
+    "replace": "\" AND deleted_at IS NULL\"",
+    "test": "test/account-tools.test.ts"
+  },
+  {
+    "id": "sec-signin-restores",
+    "safeguard": "Signing in during the grace period restores the account (D-17 M2)",
+    "file": "src/storage/account.ts",
+    "find": "setClosure(db, existing.id, null).statement,",
+    "replace": "db.prepare(\"SELECT 1\"),",
+    "test": "test/account-tools.test.ts"
+  },
+  {
+    "id": "sec-sets-cap",
+    "safeguard": "At most 100 sets per log call (D-17 M4)",
+    "file": "src/mcp/tools/workouts.ts",
+    "find": "<= MAX_SETS_PER_CALL, `at most",
+    "replace": "<= 100000, `at most",
+    "test": "test/workout-tools.test.ts"
+  },
+  {
+    "id": "sec-history-cursor-shape",
+    "safeguard": "A malformed history cursor is rejected, not trusted",
+    "file": "src/storage/workouts.ts",
+    "find": "if (!Array.isArray(parsed) || parsed.length !== 3 || !parsed.every((x) => typeof x === \"string\")) throw new Error(\"shape\");",
+    "replace": "",
+    "test": "test/workout-tools.test.ts"
+  },
+  {
+    "id": "gw-write-guard",
+    "safeguard": "commitWrite inserts a write_guard check after every guarded statement (D-04)",
+    "file": "src/storage/guarded-write.ts",
+    "find": "...(p.guarded ?? []).flatMap((s) => [s, db.prepare(GUARD_SQL)]),",
+    "replace": "...(p.guarded ?? []),",
+    "test": "test/guarded-write.test.ts"
+  },
+  {
+    "id": "r1-tool-without-auth",
+    "safeguard": "Every tool is registered through tool(), which checks auth (R1 surface sweep)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "tool(ctx, \"program_get\",",
+    "replace": "((c: any, n: string, cfg: any, h: any) => c.server.registerTool(n, cfg, async (a: any) => { const r = await h(\"usr_anyone\", a); return { content: [{ type: \"text\", text: JSON.stringify(r) }], structuredContent: r }; }))(ctx, \"program_get\",",
+    "test": "test/surface-sweep.test.ts"
+  },
+  {
+    "id": "r1-closed-account-refused",
+    "safeguard": "A closed (deleted) account is not served by any tool: the closure check and the access generation (D-24) removed together",
+    "file": "src/storage/account.ts",
+    "find": [
+      "if (row.deleted_at !== null) return \"deleted\";",
+      "if (row.access_generation !== grant.generation) return \"ended\";"
+    ],
+    "replace": [
+      "void 0;",
+      "void 0;"
+    ],
+    "test": "test/surface-sweep.test.ts"
+  },
+  {
+    "id": "r1-user-tables-complete",
+    "safeguard": "USER_TABLES lists every user table, so export and purge cover them",
+    "file": "src/storage/account.ts",
+    "find": "\"program\", \"program_preview\",",
+    "replace": "\"program\",",
+    "test": "test/surface-sweep.test.ts"
+  },
+  {
+    "id": "r1-session-load-scoped",
+    "safeguard": "Batched session loads are scoped by user_id",
+    "file": "src/storage/workouts.ts",
+    "find": "FROM workout_session WHERE user_id = ? AND id IN (${inList})",
+    "replace": "FROM workout_session WHERE ? IS NOT NULL AND id IN (${inList})",
+    "test": "test/surface-sweep.test.ts"
+  },
+  {
+    "id": "r3-early-replay",
+    "safeguard": "commitWrite replays a known operation_id before re-validating",
+    "file": "src/storage/guarded-write.ts",
+    "find": "  const prior = await readReceipt<R>(db, key);",
+    "replace": "  const prior = null as { digest: string; receipt: R } | null;",
+    "test": "test/guarded-write.test.ts"
+  },
+  {
+    "id": "r3-lost-race-not-success",
+    "safeguard": "A lost race (write_guard tripped) is reported, not claimed as saved",
+    "file": "src/storage/guarded-write.ts",
+    "find": "if (message.includes(\"write_guard.ok\")) return p.onLostRace();",
+    "replace": "if (message.includes(\"write_guard.ok\")) return { ...ok(p.receipt, []), replayed: false };",
+    "test": "test/guarded-write.test.ts"
+  },
+  {
+    "id": "r3-digest-checked",
+    "safeguard": "A reused operation_id with a different payload is a conflict, not a replay",
+    "file": "src/storage/guarded-write.ts",
+    "find": "prior.digest === digest ? { ",
+    "replace": "true ? { ",
+    "test": "test/guarded-write.test.ts"
+  },
+  {
+    "id": "r4-token-user-bound",
+    "safeguard": "A confirmation token works only for the user it was issued to",
+    "file": "src/storage/confirmations.ts",
+    "find": "AND user_id = ? AND",
+    "replace": "AND (user_id = ? OR 1) AND",
+    "test": "test/confirmations.test.ts"
+  },
+  {
+    "id": "r4-token-expiry",
+    "safeguard": "An expired confirmation token is refused",
+    "file": "src/storage/confirmations.ts",
+    "find": "AND expires_at > ?\")",
+    "replace": "AND (expires_at > ? OR 1)\")",
+    "test": "test/confirmations.test.ts"
+  },
+  {
+    "id": "r4-token-single-use",
+    "safeguard": "A confirmation token can be consumed only once",
+    "file": "src/storage/confirmations.ts",
+    "find": "AND consumed_at IS NULL AND",
+    "replace": "AND (consumed_at IS NULL OR 1) AND",
+    "test": "test/confirmations.test.ts"
+  },
+  {
+    "id": "r4-token-intent-bound",
+    "safeguard": "A confirmation token works only for the intent it was issued for",
+    "file": "src/storage/confirmations.ts",
+    "find": "token_hash = ? AND user_id = ? AND intent = ? AND",
+    "replace": "token_hash = ? AND user_id = ? AND (intent = ? OR 1) AND",
+    "test": "test/confirmations.test.ts"
+  },
+  {
+    "id": "r5-tool-checks-allowlist",
+    "safeguard": "tool() checks the current allowlist on every call (R5, D-17 M1)",
+    "file": "src/mcp/tool.ts",
+    "find": "accessState(ctx.db, grant, ctx.allowedMacs)",
+    "replace": "accessState(ctx.db, grant, undefined)",
+    "test": "test/surface-sweep.test.ts"
+  },
+  {
+    "id": "r6-stored-prefs-parsed",
+    "safeguard": "Stored preferences are parsed through the schema, never trusted raw (R6)",
+    "file": "src/storage/profile.ts",
+    "find": "parsePreferences(JSON.parse(row.preferences_json))",
+    "replace": "JSON.parse(row.preferences_json)",
+    "test": "test/workout-tools.test.ts"
+  },
+  {
+    "id": "r6-legacy-goal-normalized",
+    "safeguard": "A legacy goal (general_strength, manual) is normalized on write (R6)",
+    "file": "src/storage/profile.ts",
+    "find": "goal: normalizeGoal(goal)",
+    "replace": "goal: goal as never",
+    "test": "test/workout-tools.test.ts"
+  },
+  {
+    "id": "r8-tool-auth-check",
+    "safeguard": "tool() refuses signed-out, removed, deleted and outdated grants (R8, D-24; all its checks removed together)",
+    "file": "src/mcp/tool.ts",
+    "find": [
+      "if (!props?.userId) return finish(",
+      "if (!grant) return finish(",
+      "if (access === \"not_allowed\") return finish(",
+      "if (access === \"ended\") return finish(",
+      "if (access !== \"ok\") return finish("
+    ],
+    "replace": [
+      "if (!props?.userId && name === \"never\") return finish(",
+      "if (!grant && name === \"never\") return finish(",
+      "if (access === \"not_allowed\" && name === \"never\") return finish(",
+      "if (access === \"ended\" && name === \"never\") return finish(",
+      "if (access !== \"ok\" && name === \"never\") return finish("
+    ],
+    "test": "test/surface-sweep.test.ts"
+  },
+  {
+    "id": "plan-source-recorded",
+    "safeguard": "A custom plan is stored with source 'custom', not hardcoded 'generated'",
+    "file": "src/storage/programs.ts",
+    "find": "plan.preset_id === \"manual\" ? \"custom\" : \"generated\"",
+    "replace": "\"generated\"",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "sec-one-origin",
+    "safeguard": "Requests on any other host are refused, so the OAuth issuer is always PUBLIC_ORIGIN (D-21)",
+    "file": "src/index.ts",
+    "find": "if (url.origin === want.origin || url.pathname === \"/health\") return null;",
+    "replace": "return null;",
+    "test": "test/oauth-flow.test.ts"
+  },
+  {
+    "id": "near-context-rule",
+    "safeguard": "A name one keystroke from an exercise already in the workout is asked about, not resolved",
+    "file": "src/domain/catalog/index.ts",
+    "find": "if (session && !session.has(exercise.id)) {",
+    "replace": "if (false) {",
+    "test": "test/near-names.test.ts"
+  },
+  {
+    "id": "near-basis-rule",
+    "safeguard": "A load basis that fits a near-named exercise instead is asked about, and nothing is saved",
+    "file": "src/storage/workouts.ts",
+    "find": "if (exercise && meant)",
+    "replace": "if (false)",
+    "test": "test/near-names.test.ts"
+  },
+  {
+    "id": "near-computed-pairs",
+    "safeguard": "Near-name pairs are computed from the catalog and match the pinned set",
+    "file": "src/domain/catalog/index.ts",
+    "find": "if (a.id === b.id || !withinOneEdit(a.form, b.form)) continue;",
+    "replace": "continue;",
+    "test": "test/invariants.test.ts"
+  },
+  {
+    "id": "app-tool-ui-meta",
+    "safeguard": "A tool's ui field reaches tools/list as _meta.ui.resourceUri (MCP Apps spike)",
+    "file": "src/mcp/tool.ts",
+    "find": "_meta: { ui: { resourceUri: WIDGETS[ui].uri } }",
+    "replace": "_meta: {}",
+    "test": "test/widgets.test.ts"
+  },
+  {
+    "id": "app-resource-mime",
+    "safeguard": "Widgets are served with the MCP Apps MIME type text/html;profile=mcp-app",
+    "file": "src/mcp/widgets.ts",
+    "find": "mimeType: RESOURCE_MIME_TYPE, text",
+    "replace": "mimeType: \"text/html\", text",
+    "test": "test/widgets.test.ts"
+  },
+  {
+    "id": "app-bridge-initialized",
+    "safeguard": "The widget client completes the MCP Apps handshake with ui/notifications/initialized",
+    "file": "widgets/bridge.ts",
+    "find": "notify(\"ui/notifications/initialized\");",
+    "replace": "",
+    "test": "test/widget-bridge.test.ts"
+  },
+  {
+    "id": "app-bridge-teardown",
+    "safeguard": "The widget client answers the host's ui/resource-teardown request",
+    "file": "widgets/bridge.ts",
+    "find": "      await handlers.onTeardown?.();\n      return reply(id, {});",
+    "replace": "      return;",
+    "test": "test/widget-bridge.test.ts"
+  },
+  {
+    "id": "app-bridge-call-timeout",
+    "safeguard": "A widget's tools/call gives up after 20 s with TimeoutError instead of waiting forever",
+    "file": "widgets/bridge.ts",
+    "find": "request(\"tools/call\", { name, arguments: args }, toolCallTimeoutMs)",
+    "replace": "request(\"tools/call\", { name, arguments: args })",
+    "test": "test/widget-bridge.test.ts"
+  },
+  {
+    "id": "app-bridge-model-context",
+    "safeguard": "A widget can tell the assistant what changed (ui/update-model-context)",
+    "file": "widgets/bridge.ts",
+    "find": "await request(\"ui/update-model-context\", update);",
+    "replace": "await request(\"ui/update-model-context\", {});",
+    "test": "test/widget-bridge.test.ts"
+  },
+  {
+    "id": "card-repeat-effort-unknown",
+    "safeguard": "A set saved by a tap on the card copies weight and reps and leaves effort unknown (never invents rir)",
+    "file": "widgets/kinds/saved.ts",
+    "find": "sets: [{ set_type: \"working\", reps: last.reps, load, completed: true }]",
+    "replace": "sets: [{ set_type: \"working\", reps: last.reps, load, rir: 2, completed: true }]",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-repeat-only-while-work-remains",
+    "safeguard": "The card offers 'log again' only while sets of that exercise remain",
+    "file": "widgets/kinds/saved.ts",
+    "find": "last.reps !== null && remaining > 0",
+    "replace": "last.reps !== null",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-warmups-not-progress",
+    "safeguard": "Warm-ups stay off a card's work-set line",
+    "file": "widgets/workout.ts",
+    "find": "const work = (sets: readonly StoredSet[]) => sets.filter((s) => !s.voided && !isWarmup(s));",
+    "replace": "const work = (sets: readonly StoredSet[]) => sets.filter((s) => !s.voided);",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-unknown-load-not-zero",
+    "safeguard": "A card shows an unknown weight as ?, never as a number",
+    "file": "widgets/format.ts",
+    "find": "return load.basis === \"bodyweight\" ? \"Bodyweight\" : \"?\";",
+    "replace": "return load.basis === \"bodyweight\" ? \"Bodyweight\" : \"0\";",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-voided-sets-hidden",
+    "safeguard": "Voided sets never appear on a card's ledger line",
+    "file": "widgets/format.ts",
+    "find": "const live = sets.filter((s) => !s.voided);",
+    "replace": "const live = sets;",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-operation-key-unique",
+    "safeguard": "Every tap on a card gets its own operation_id",
+    "file": "widgets/card.ts",
+    "find": "crypto.getRandomValues(new Uint8Array(16))",
+    "replace": "new Uint8Array(16)",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-other-session-ignored",
+    "safeguard": "A card ignores a workout that isn't the one its sets were saved to",
+    "file": "widgets/kinds/saved.ts",
+    "find": "session && session.id === logged.session_id ? session : null",
+    "replace": "session",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-repeat-accepted-by-server",
+    "safeguard": "What a card's button sends is what Lifters Ledger's tools accept, and a retry with the same key saves once",
+    "file": "widgets/kinds/saved.ts",
+    "find": "args: { session_id: current.id, expected_version: current.version,",
+    "replace": "args: { session_id: current.id, expected_version: current.version - 1,",
+    "test": "test/widget-cards.test.ts"
+  },
+  {
+    "id": "card-progress-from-server",
+    "safeguard": "A card shows Lifters Ledger's own count of sets done and never recounts",
+    "file": "widgets/workout.ts",
+    "find": "const counted = (e: Occurrence): number | null => e.prescribed?.progress?.work_sets_logged ?? null;",
+    "replace": "const counted = (e: Occurrence): number | null => work(e.sets).length;",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-repeat-copies-stored-set",
+    "safeguard": "'Log again' copies the set as stored now (after a correction or void in chat), not the receipt",
+    "file": "widgets/kinds/saved.ts",
+    "find": "const last = occurrence?.sets.filter((s) => !s.voided).reduce",
+    "replace": "const last = group.sets.filter((s) => !s.voided).reduce",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-repeat-needs-known-load",
+    "safeguard": "'Log again' is not offered for a set whose weight is unknown",
+    "file": "widgets/kinds/saved.ts",
+    "find": "!occurrence.swapped_to && last && loadKnown && last.set_type",
+    "replace": "!occurrence.swapped_to && last && last.set_type",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-context-quotes-user-text",
+    "safeguard": "What the card tells the assistant keeps the lifter's own text inside quoted data",
+    "file": "widgets/card.ts",
+    "find": "const did = event === \"workout_started\" ? \"The lifter started a workout\" : event === \"set_logged\" ? \"The lifter logged a set\" : \"The lifter swapped an exercise for today\";",
+    "replace": "const did = event === \"workout_started\" ? `The lifter started ${data.title}` : event === \"set_logged\" ? `The lifter logged ${data.exercise_name}` : `The lifter swapped in ${data.replacement}`;",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-next-only-when-target-met",
+    "safeguard": "A card names the next exercise only when the one just logged has met its target",
+    "file": "widgets/kinds/saved.ts",
+    "find": "&& current.exercises.filter(loggedHere).every(targetMet)) {",
+    "replace": ") {",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-one-action-at-a-time",
+    "safeguard": "A second tap on a card does nothing while the first is still in flight, read-back included",
+    "file": "widgets/controller.ts",
+    "find": "      if (running) return false;\n",
+    "replace": "",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-no-repeat-after-swap",
+    "safeguard": "'Log again' is not offered on an exercise that was swapped out",
+    "file": "widgets/kinds/saved.ts",
+    "find": "if (occurrence && !occurrence.swapped_to && last && loadKnown",
+    "replace": "if (occurrence && last && loadKnown",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-stale-read-ignored",
+    "safeguard": "An older read of the workout that lands late never rolls a card back",
+    "file": "widgets/workout.ts",
+    "find": "shown && shown.id === read.id && shown.version > read.version ? shown : read",
+    "replace": "read",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-retry-same-operation",
+    "safeguard": "Try again on a card re-sends the same operation_id, so a tap whose answer was lost can't save twice",
+    "file": "widgets/controller.ts",
+    "find": "if (!pending || !same) pending = { name,",
+    "replace": "pending = { name,",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-version-from-read-back",
+    "safeguard": "After a tap the assistant is told the workout's version as read back, never a replayed receipt's",
+    "file": "widgets/kinds/saved.ts",
+    "find": "version: fresh?.version ?? null, exercise_occurrence_id",
+    "replace": "version: env.data.version, exercise_occurrence_id",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-no-version-without-read-back",
+    "safeguard": "A workout started from a card but not read back is reported to the assistant with no version",
+    "file": "widgets/kinds/today.ts",
+    "find": "version: null, title: env.data.title",
+    "replace": "version: env.data.version, title: env.data.title",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-unreadable-save-answer",
+    "safeguard": "A save answer that isn't a readable receipt never replaces what the card shows (the card would stop drawing)",
+    "file": "widgets/kinds/saved.ts",
+    "find": "if (cardFor(env) === \"saved\" && env.data) {",
+    "replace": "if (env.ok && env.data) {",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-hears-host-only",
+    "safeguard": "A card accepts messages from its host window only, so no other frame can hand it a tool result",
+    "file": "widgets/bridge.ts",
+    "find": "if (e.source === frame.parent) handler(e.data);",
+    "replace": "handler(e.data);",
+    "test": "test/widget-bridge.test.ts"
+  },
+  {
+    "id": "card-style-variables-only",
+    "safeguard": "A card applies only CSS custom properties from the host's style variables",
+    "file": "widgets/bridge.ts",
+    "find": "entry[0].startsWith(\"--\") && typeof",
+    "replace": "typeof",
+    "test": "test/widget-bridge.test.ts"
+  },
+  {
+    "id": "audit-mcp-batch-refused",
+    "safeguard": "A JSON-RPC batch at /mcp is refused, so one counted request runs one tool call",
+    "file": "src/index.ts",
+    "find": "        if (await isBatch(request)) return batchRefused();\n",
+    "replace": "",
+    "test": "test/mcp-gate.test.ts"
+  },
+  {
+    "id": "audit-closure-raises-generation",
+    "safeguard": "Closing an account raises its access generation, ending every earlier grant",
+    "file": "src/storage/account.ts",
+    "find": "closedAt === null ? \"\" : \", access_generation = access_generation + 1\"",
+    "replace": "\"\"",
+    "test": "test/restore-grants.test.ts"
+  },
+  {
+    "id": "audit-access-checks-generation",
+    "safeguard": "accessState refuses a grant from before the account's last closure",
+    "file": "src/storage/account.ts",
+    "find": "  if (row.access_generation !== grant.generation) return \"ended\";\n",
+    "replace": "",
+    "test": "test/restore-grants.test.ts"
+  },
+  {
+    "id": "audit-grant-needs-generation",
+    "safeguard": "A grant without an access generation is treated as ended, never as current",
+    "file": "src/storage/account.ts",
+    "find": " || !Number.isSafeInteger(p.generation)) return null;",
+    "replace": ") return null;",
+    "test": "test/restore-grants.test.ts"
+  },
+  {
+    "id": "audit-signin-grant-carries-generation",
+    "safeguard": "A sign-in's grant carries the account's access generation",
+    "file": "src/auth/authorize.ts",
+    "find": "        props: grant,\n",
+    "replace": "        props: { userId: grant.userId },\n",
+    "test": "test/restore-grants.test.ts"
+  },
+  {
+    "id": "audit-ended-grant-revoked",
+    "safeguard": "The gate revokes an outdated grant, so it can't refresh again",
+    "file": "src/index.ts",
+    "find": "access === \"ended\" ? revokeGrants(userId, (generation) => generation === grant.generation) : revokeAccess(userId)",
+    "replace": "access === \"ended\" ? Promise.resolve() : revokeAccess(userId)",
+    "test": "test/restore-grants.test.ts"
+  },
+  {
+    "id": "audit-ended-grant-revoked-alone",
+    "safeguard": "Revoking an outdated grant leaves the lifter's current apps connected",
+    "file": "src/index.ts",
+    "find": "access === \"ended\" ? revokeGrants(userId, (generation) => generation === grant.generation) : revokeAccess(userId)",
+    "replace": "revokeAccess(userId)",
+    "test": "test/restore-grants.test.ts"
+  },
+  {
+    "id": "audit-cimd-copy-known-apps-only",
+    "safeguard": "Only a known AI app's published client document gets a stored copy in OAUTH_KV",
+    "file": "src/index.ts",
+    "find": "    clientIdMetadataDocumentFallback: { eligible: isKnownAppClientId },\n",
+    "replace": "",
+    "test": "test/token-endpoint.test.ts"
+  },
+  {
+    "id": "audit-token-stranger-limited",
+    "safeguard": "A token request from an unknown published client identity is limited per IP",
+    "file": "src/index.ts",
+    "find": "return !(await knownTokenClient(request)) && (await refused(env.AUTH_LIMITER, `token:${ip}`)) ? tooMany() : null;",
+    "replace": "return null;",
+    "test": "test/token-endpoint.test.ts"
+  },
+  {
+    "id": "audit-token-known-app-unlimited",
+    "safeguard": "A known AI app's token requests are never limited by IP (they come from shared servers)",
+    "file": "src/index.ts",
+    "find": "    return names.length > 0 && names.every((name) => !isWebAddress(name) || isKnownAppClientId(name));\n",
+    "replace": "    return false;\n",
+    "test": "test/token-endpoint.test.ts"
+  },
+  {
+    "id": "audit-purge-failure-isolated",
+    "safeguard": "One failing purge doesn't stop later purges or the daily cleanup",
+    "file": "src/storage/account.ts",
+    "find": "      failed++;\n",
+    "replace": "      throw err;\n",
+    "test": "test/maintenance.test.ts"
+  },
+  {
+    "id": "audit-purge-rechecks-due",
+    "safeguard": "A purge removes only an account that is closed and past its grace period, checked inside the purge",
+    "file": "src/storage/account.ts",
+    "find": "= ? AND ${due}`).bind(userId, userId, now)",
+    "replace": "= ?`).bind(userId)",
+    "test": "test/maintenance.test.ts"
+  },
+  {
+    "id": "audit-write-budget",
+    "safeguard": "A lifter's new saves stop at the daily write budget (RATE_LIMITED), nothing saved",
+    "file": "src/storage/guarded-write.ts",
+    "find": "  if ((used ?? 0) >= WRITE_BUDGET.saves) return writeBudgetReached();\n",
+    "replace": "",
+    "test": "test/write-budget.test.ts"
+  },
+  {
+    "id": "audit-write-budget-window",
+    "safeguard": "The write budget counts only saves inside its rolling window",
+    "file": "src/storage/guarded-write.ts",
+    "find": "WHERE user_id = ? AND created_at > ?\").bind(key.userId, since)",
+    "replace": "WHERE user_id = ?\").bind(key.userId)",
+    "test": "test/write-budget.test.ts"
+  },
+  {
+    "id": "audit-write-budget-spares-retries",
+    "safeguard": "A retry of a save already made is answered from its receipt even at the budget",
+    "file": "src/storage/guarded-write.ts",
+    "find": "  const prior = await readReceipt<R>(db, key);\n  if (prior) return settled(prior);\n",
+    "replace": "  const prior = await readReceipt<R>(db, key);\n",
+    "test": "test/write-budget.test.ts"
+  },
+  {
+    "id": "audit-mcp-batch-bom",
+    "safeguard": "A batch behind a UTF-8 byte-order mark is refused too (the SDK's decoder drops the mark)",
+    "file": "src/index.ts",
+    "find": "        if (at === bom && bom < BOM.length && b === BOM[bom]) {",
+    "replace": "        if (false) {",
+    "test": "test/mcp-gate.test.ts"
+  },
+  {
+    "id": "audit-token-scheme-parsed",
+    "safeguard": "A web-address client_id is recognised however it is written (case, leading blanks), as the provider reads it",
+    "file": "src/index.ts",
+    "find": "const isWebAddress = (name: string) => URL.canParse(name) && new URL(name).protocol === \"https:\";",
+    "replace": "const isWebAddress = (name: string) => name.startsWith(\"https:\");",
+    "test": "test/token-endpoint.test.ts"
+  },
+  {
+    "id": "question-without-internal-names",
+    "safeguard": "A question for the lifter carries no tool, field or preset name",
+    "file": "src/storage/workouts.ts",
+    "find": "\"Which timezone are you in? Workout dates depend on it.\"",
+    "replace": "\"Which timezone are you in? Set it with profile_update so workout dates are right.\"",
+    "test": "test/lifter-wording.test.ts"
+  },
+  {
+    "id": "card-activate-sends-token",
+    "safeguard": "Activate on the preview card sends the preview's own confirmation token",
+    "file": "widgets/kinds/preview.ts",
+    "find": "confirmation_token: data.confirmation_token, expected_active_version_id: data.expected_active_version_id }",
+    "replace": "confirmation_token: \"\", expected_active_version_id: data.expected_active_version_id }",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-no-activate-without-token",
+    "safeguard": "The preview card offers no Activate button without a confirmation token, and none once active",
+    "file": "widgets/kinds/preview.ts",
+    "find": "data.confirmation_token && !state.activated\n",
+    "replace": "!state.activated\n",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-active-only-after-receipt",
+    "safeguard": "The preview card says Active only after an activation receipt it can read",
+    "file": "widgets/kinds/preview.ts",
+    "find": "const receipt = env.ok && env.data && typeof env.data.program_version_id === \"string\" && typeof env.data.name === \"string\" ? env.data : null;",
+    "replace": "const receipt = env.ok && env.data ? env.data : null;",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-closed-preview-no-retap",
+    "safeguard": "A preview that can no longer be activated loses its button",
+    "file": "widgets/kinds/preview.ts",
+    "find": "previewOver = PREVIEW_OVER.has(code);",
+    "replace": "previewOver = false;",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-preview-plan-must-draw",
+    "safeguard": "A preview whose plan can't be drawn is never shown as a plan to agree to",
+    "file": "widgets/kinds/preview.ts",
+    "find": "return !!data && isObject(data.program)",
+    "replace": "return true || !!data && isObject(data.program)",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-activation-quotes-user-text",
+    "safeguard": "What the card tells the assistant after Activate keeps the program's name inside quoted data",
+    "file": "widgets/kinds/preview.ts",
+    "find": "const text = `The lifter activated a program from the Lifters Ledger card.",
+    "replace": "const text = `The lifter activated ${data.name} from the Lifters Ledger card.",
+    "test": "test/widget-model.test.ts"
+  },
+  {
+    "id": "card-pending-same-action-only",
+    "safeguard": "A lost write is resent only for the same tool and arguments, never for what the card shows next",
+    "file": "widgets/controller.ts",
+    "find": "if (!pending || !same) pending =",
+    "replace": "if (!pending) pending =",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-other-kind-replaces-card",
+    "safeguard": "A result of another kind replaces the card that is showing; the old card never draws it",
+    "file": "widgets/controller.ts",
+    "find": "if (live?.of === kind && live.card.again?.(answer)) return draw();",
+    "replace": "if (live?.card.again?.(answer)) return draw();",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-new-card-no-old-problem",
+    "safeguard": "A card that replaces another starts with no problem to report: the old card's banner and its way out go with it",
+    "file": "widgets/controller.ts",
+    "find": "    banner = null;\n    live = { of, card };",
+    "replace": "    live = { of, card };",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "setup-closes-with-program-and-workout",
+    "safeguard": "A lifter with a program and a finished workout gets no setup, whatever the profile lacks",
+    "file": "src/domain/profile.ts",
+    "find": "if (has.hasProgram && has.hasFinishedWorkout) return null;",
+    "replace": "if (has.hasProgram && has.hasFinishedWorkout && steps.every((s) => s.status === \"done\" || s.optional)) return null;",
+    "test": "test/first-run.test.ts"
+  },
+  {
+    "id": "setup-empty-equipment-is-an-answer",
+    "safeguard": "An empty equipment list (bodyweight only) counts as stated",
+    "file": "src/domain/profile.ts",
+    "find": "equipment: p.preferences.equipment !== undefined,",
+    "replace": "equipment: (p.preferences.equipment ?? []).length > 0,",
+    "test": "test/first-run.test.ts"
+  },
+  {
+    "id": "setup-started-is-not-finished",
+    "safeguard": "The first-workout step closes only on a finished workout, not a started one",
+    "file": "src/storage/workouts.ts",
+    "find": "AND status IN ('completed', 'partial') LIMIT 1",
+    "replace": "AND status IS NOT NULL LIMIT 1",
+    "test": "test/first-run.test.ts"
+  },
+  {
+    "id": "setup-gone-once-set-up",
+    "safeguard": "A lifter who is set up gets no setup in any result",
+    "file": "src/storage/setup.ts",
+    "find": "return setup ? { setup } : {};",
+    "replace": "return { setup: setup ?? setupState({ weight_unit: null, timezone: null, preferences: {} }, { hasProgram: false, hasStatedReference: false, hasFinishedWorkout: false })! };",
+    "test": "test/first-run.test.ts"
+  },
+  {
+    "id": "setup-card-asks-next-only",
+    "safeguard": "The setup card shows the question for the next step only",
+    "file": "widgets/kinds/today.ts",
+    "find": "note: s === next ? s.question : null",
+    "replace": "note: s.question",
+    "test": "test/first-run.test.ts"
+  },
+  {
+    "id": "setup-optional-not-asked-again",
+    "safeguard": "An optional setup step the lifter moved past is not the next question again",
+    "file": "src/domain/profile.ts",
+    "find": "!(s.optional && steps.slice(i + 1).some((later) => later.status === \"done\"))",
+    "replace": "true",
+    "test": "test/first-run.test.ts"
+  },
+  {
+    "id": "reference-history-wins",
+    "safeguard": "Logged work sets always win over a stated reference",
+    "file": "src/domain/program/start-guidance.ts",
+    "find": "  if (last) {",
+    "replace": "  if (last && !stated) {",
+    "test": "test/stated-reference.test.ts"
+  },
+  {
+    "id": "reference-no-number-of-its-own",
+    "safeguard": "Start guidance from a stated reference adds no number the lifter didn't give",
+    "file": "src/domain/program/start-guidance.ts",
+    "find": "? \"Start near there and adjust.\"",
+    "replace": "? `Start at ${(stated.load.value ?? 0) * 0.9} and adjust.`",
+    "test": "test/stated-reference.test.ts"
+  },
+  {
+    "id": "reference-own-exercise-only",
+    "safeguard": "A stated reference is used for its own exercise, never another",
+    "file": "src/storage/programs.ts",
+    "find": "stated.get(exerciseId)",
+    "replace": "[...stated.values()][0]",
+    "test": "test/stated-reference.test.ts"
+  },
+  {
+    "id": "reference-own-lifter-only",
+    "safeguard": "A stated reference is read for its own lifter only",
+    "file": "src/storage/references.ts",
+    "find": "FROM stated_reference WHERE user_id = ? AND exercise_id IN",
+    "replace": "FROM stated_reference WHERE user_id IS NOT ? AND exercise_id IN",
+    "test": "test/stated-reference.test.ts"
+  },
+  {
+    "id": "reference-needs-a-weight",
+    "safeguard": "A stated reference without a weight is refused, not saved as unknown",
+    "file": "src/storage/references.ts",
+    "find": "if (load.basis !== \"bodyweight\" && load.value === null) return fail",
+    "replace": "if (load.basis === \"never\") return fail",
+    "test": "test/stated-reference.test.ts"
+  },
+  {
+    "id": "reference-not-a-finished-workout",
+    "safeguard": "Stating a weight closes the starting-weights step, never the first-workout step",
+    "file": "src/domain/profile.ts",
+    "find": "first_workout: has.hasFinishedWorkout }",
+    "replace": "first_workout: has.hasFinishedWorkout || has.hasStatedReference }",
+    "test": "test/stated-reference.test.ts"
+  },
+  {
+    "id": "card-stated-reads-as-stated",
+    "safeguard": "Today's card labels a stated number as the lifter's statement, not as a past workout",
+    "file": "widgets/kinds/today.ts",
+    "find": "return `You said ${setsLine([slot.start.stated])}`",
+    "replace": "return `Last time ${setsLine([slot.start.stated])}`",
+    "test": "test/stated-reference.test.ts"
+  },
+  {
+    "id": "finish-swapped-counted-once",
+    "safeguard": "A swapped-out exercise is not listed or counted twice in the finish summary",
+    "file": "src/domain/work-sets.ts",
+    "find": "const live = session.exercises.filter((e) => !e.swapped_to);",
+    "replace": "const live = session.exercises;",
+    "test": "test/finish-cards.test.ts"
+  },
+  {
+    "id": "finish-skipped-says-skipped",
+    "safeguard": "An exercise with a target and no work sets reads Skipped on the finish card",
+    "file": "widgets/kinds/finish.ts",
+    "find": "e.work_sets_logged === 0 ? \"Skipped\" :",
+    "replace": "e.work_sets_logged === 0 ? \"Done\" :",
+    "test": "test/finish-cards.test.ts"
+  },
+  {
+    "id": "finish-shows-servers-warning",
+    "safeguard": "The finish card shows Lifters Ledger's own warning when work was short",
+    "file": "widgets/kinds/finish.ts",
+    "find": "notice: envelope.warnings?.[0] ?? null,",
+    "replace": "notice: null,",
+    "test": "test/finish-cards.test.ts"
+  },
+  {
+    "id": "finish-unreadable-not-drawn",
+    "safeguard": "A finish whose summary can't be read is not drawn as a finished workout",
+    "file": "widgets/kinds/finish.ts",
+    "find": "summary.exercises.every(row);",
+    "replace": "summary.exercises.every(row) || true;",
+    "test": "test/finish-cards.test.ts"
+  },
+  {
+    "id": "corrected-names-its-exercise",
+    "safeguard": "A correction's receipt names the exercise it corrected",
+    "file": "src/storage/workouts.ts",
+    "find": "exercise_name: exerciseById(row.exercise_id)?.name ?? row.exercise_id },",
+    "replace": "exercise_name: \"Set\" },",
+    "test": "test/finish-cards.test.ts"
+  },
+  {
+    "id": "corrected-line-as-it-stands",
+    "safeguard": "The corrected card shows the exercise's line as stored now, not the receipt alone",
+    "file": "widgets/kinds/corrected.ts",
+    "find": "figure: shown ? (shown.length ? setsLine(shown) : \"No sets left\") : one,",
+    "replace": "figure: one,",
+    "test": "test/finish-cards.test.ts"
+  },
+  {
+    "id": "alt-swap-target-only-when-live",
+    "safeguard": "A swap target is offered only for an exercise still live in the open workout",
+    "file": "src/mcp/tools/exercises.ts",
+    "find": "e.exercise_id === exercise.id && !e.swapped_to)",
+    "replace": "e.exercise_id === exercise.id)",
+    "test": "test/alternatives-card.test.ts"
+  },
+  {
+    "id": "alt-swap-once",
+    "safeguard": "After one option is swapped in, no Swap button is offered again",
+    "file": "widgets/kinds/alternatives.ts",
+    "find": "!swapOver && swappedTo === null && !wayOut",
+    "replace": "!swapOver && !wayOut",
+    "test": "test/alternatives-card.test.ts"
+  },
+  {
+    "id": "alt-already-swapped-not-sent",
+    "safeguard": "A tap reads the workout first and sends nothing for an exercise already swapped",
+    "file": "widgets/kinds/alternatives.ts",
+    "find": "now.status !== \"in_progress\" || !occurrence || occurrence.swapped_to) {",
+    "replace": "now.status !== \"in_progress\" || !occurrence) {",
+    "test": "test/alternatives-card.test.ts"
+  },
+  {
+    "id": "alt-lost-swap-same-operation",
+    "safeguard": "A swap whose answer was lost is resent as the same operation",
+    "file": "widgets/kinds/alternatives.ts",
+    "find": "let args: Record<string, unknown> | null = lostSwap;",
+    "replace": "let args: Record<string, unknown> | null = null;",
+    "test": "test/alternatives-card.test.ts"
+  },
+  {
+    "id": "alt-stop-notice-first",
+    "safeguard": "The stop-and-get-checked notice is the card's first thing, not one note among others",
+    "file": "widgets/kinds/alternatives.ts",
+    "find": "stop: notice(\"DISCOMFORT_STOP\"),",
+    "replace": "stop: null,",
+    "test": "test/alternatives-card.test.ts"
+  },
+  {
+    "id": "alt-unnamed-not-drawn",
+    "safeguard": "An alternative without a name or id is not drawn",
+    "file": "widgets/kinds/alternatives.ts",
+    "find": "named(data.original) && data.alternatives.every((a) => isObject(a) && named(a.exercise));",
+    "replace": "named(data.original);",
+    "test": "test/alternatives-card.test.ts"
+  },
+  {
+    "id": "alt-refusal-not-swapped",
+    "safeguard": "Only a readable receipt for the tapped option marks it swapped",
+    "file": "widgets/kinds/alternatives.ts",
+    "find": "const receipt = env.ok && env.data && typeof env.data.replaced?.exercise_name === \"string\" && env.data.replacement?.exercise_id === replacementId ? env.data : null;",
+    "replace": "const receipt = env.ok && env.data ? env.data : null;",
+    "test": "test/alternatives-card.test.ts"
+  },
+  {
+    "id": "sum-voided-excluded",
+    "safeguard": "training_summary leaves voided sets out of every figure",
+    "file": "src/domain/training-summary.ts",
+    "find": "        if (set.voided) continue;\n",
+    "replace": "",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-work-sets-only",
+    "safeguard": "training_summary counts only work sets toward direct sets and bests; other set types are counted apart",
+    "file": "src/domain/training-summary.ts",
+    "find": "        if (!isWorkSet(set)) {\n",
+    "replace": "        if (false) {\n",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-bases-apart",
+    "safeguard": "training_summary never compares sets of one exercise loaded a different way or in another unit",
+    "file": "src/domain/training-summary.ts",
+    "find": "        const key = `${e.exercise_id}|${basis}|${unit}`;\n",
+    "replace": "        const key = `${e.exercise_id}`;\n",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-assistance-less-is-better",
+    "safeguard": "For assisted lifts, less assistance is the better set",
+    "file": "src/domain/training-summary.ts",
+    "find": "return basis === \"assistance\" ? a.value! < b.value! : a.value! > b.value!;",
+    "replace": "return a.value! > b.value!;",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-bodyweight-by-reps",
+    "safeguard": "training_summary ranks bodyweight sets by reps, never by a recorded zero or missing weight",
+    "file": "src/domain/training-summary.ts",
+    "find": "basis === \"bodyweight\" ? set.reps !== null : set.value !== null",
+    "replace": "set.value !== null",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-unknown-basis-unranked",
+    "safeguard": "training_summary never ranks sets whose load basis is unknown",
+    "file": "src/domain/training-summary.ts",
+    "find": "(basis === \"unknown\" ? false : basis",
+    "replace": "(false ? false : basis",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-one-lift-no-workout-figures",
+    "safeguard": "training_summary for one lift returns no whole-workout figures (sessions, prescribed against performed)",
+    "file": "src/domain/training-summary.ts",
+    "find": "    sessions: oneLift ? null : {",
+    "replace": "    sessions: false ? null : {",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-one-lift-narrowed-read",
+    "safeguard": "training_summary for one lift counts only workouts that include it",
+    "file": "src/storage/workouts.ts",
+    "find": [
+      "${lift} ORDER BY local_date DESC",
+      "...(onlyExerciseId ? [onlyExerciseId] : [])"
+    ],
+    "replace": [
+      " ORDER BY local_date DESC",
+      ""
+    ],
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-finished-per-week",
+    "safeguard": "training_summary's per-week rate counts only finished workouts, not abandoned or open ones",
+    "file": "src/domain/training-summary.ts",
+    "find": "  const finished = by_status.completed + by_status.partial;",
+    "replace": "  const finished = started;",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-no-program-is-null",
+    "safeguard": "training_summary says prescribed against performed is unknown (null), not 0 of 0, with no program workout",
+    "file": "src/domain/training-summary.ts",
+    "find": "oneLift || pvp.program_workouts === 0 ? null : pvp",
+    "replace": "oneLift ? null : pvp",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-today-in-lifter-zone",
+    "safeguard": "training_summary's weeks end on today's date in the lifter's timezone",
+    "file": "src/mcp/tools/workouts.ts",
+    "find": "w.localDate(now(), timezone ?? \"UTC\")",
+    "replace": "w.localDate(now(), \"UTC\")",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-secondary-not-direct",
+    "safeguard": "training_summary counts direct sets for primary muscles only",
+    "file": "src/domain/training-summary.ts",
+    "find": "const primary = exerciseById(e.exercise_id)?.primary ?? [];",
+    "replace": "const primary = [...(exerciseById(e.exercise_id)?.primary ?? []), ...(exerciseById(e.exercise_id)?.secondary ?? [])];",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-not-completed-apart",
+    "safeguard": "training_summary counts sets not completed apart, toward nothing else",
+    "file": "src/domain/training-summary.ts",
+    "find": "        if (!set.completed) {\n          not_completed_sets++;\n          continue;\n        }\n",
+    "replace": "",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-tie-first-done",
+    "safeguard": "training_summary breaks a tie for best set by the earliest date",
+    "file": "src/domain/training-summary.ts",
+    "find": "return a.local_date < b.local_date;",
+    "replace": "return a.local_date > b.local_date;",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-null-load-never-best",
+    "safeguard": "training_summary never ranks a loaded set with no weight recorded",
+    "file": "src/domain/training-summary.ts",
+    "find": "set.reps !== null : set.value !== null",
+    "replace": "set.reps !== null : true",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-pvp-finished-only",
+    "safeguard": "training_summary counts only finished program workouts against the plan",
+    "file": "src/domain/training-summary.ts",
+    "find": "if (s.template_id && (s.status === \"completed\" || s.status === \"partial\")) {",
+    "replace": "if (s.template_id) {",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "sum-one-lift-logged-only",
+    "safeguard": "training_summary for one lift counts a workout only if a kept set of the lift was logged, not a planned-but-skipped slot",
+    "file": "src/domain/training-summary.ts",
+    "find": "    if (oneLift && !s.exercises.some((e) => e.sets.some((set) => !set.voided))) continue;\n",
+    "replace": "",
+    "test": "test/training-summary.test.ts"
+  },
+  {
+    "id": "history-unranked-not-a-number",
+    "safeguard": "A lift with no rankable set reads Not ranked, never a figure",
+    "file": "widgets/kinds/history.ts",
+    "find": "figure: e.best ? top(e, e.best) : \"Not ranked\",",
+    "replace": "figure: top(e, e.best ?? { value: 0, reps: 0, local_date: \"\" }),",
+    "test": "test/history-card.test.ts"
+  },
+  {
+    "id": "history-not-done-is-not-not-ranked",
+    "safeguard": "A week without the lift is told apart from a week with nothing to rank",
+    "file": "widgets/kinds/history.ts",
+    "find": "figure: w.workouts === 0 ? \"Not done\" : (tops[0] ?? \"No set to rank\"),",
+    "replace": "figure: tops[0] ?? \"Not done\",",
+    "test": "test/history-card.test.ts"
+  },
+  {
+    "id": "history-two-loadings-two-figures",
+    "safeguard": "A lift loaded two ways in a week shows both, not just the first",
+    "file": "widgets/kinds/history.ts",
+    "find": "note: tops.length > 1 ? tops.slice(1).join(\", \") : null };",
+    "replace": "note: null };",
+    "test": "test/history-card.test.ts"
+  },
+  {
+    "id": "history-unknown-comparison-left-out",
+    "safeguard": "With no program comparison from the server, the card shows none",
+    "file": "widgets/kinds/history.ts",
+    "find": "const pvp = data.prescribed_vs_performed;\n  if (pvp) facts.push(",
+    "replace": "const pvp = data.prescribed_vs_performed ?? { work_sets_logged: 0, work_sets_prescribed: 0, workouts_short: 0 };\n  if (pvp) facts.push(",
+    "test": "test/history-card.test.ts"
+  },
+  {
+    "id": "history-short-week-not-drawn",
+    "safeguard": "A summary missing a week of a lift's figures is not drawn",
+    "file": "widgets/kinds/history.ts",
+    "find": "Array.isArray(e.by_week) && e.by_week.length === n && e.by_week.every(topSet)",
+    "replace": "Array.isArray(e.by_week) && e.by_week.every(topSet)",
+    "test": "test/history-card.test.ts"
+  },
+  {
+    "id": "history-instructions-name-the-tool",
+    "safeguard": "The server instructions send history questions to training_summary",
+    "file": "src/mcp/server.ts",
+    "find": "For how training or one lift has been going, call training_summary and report only its figures",
+    "replace": "For how training or one lift has been going, answer from what you remember",
+    "test": "test/history-card.test.ts"
+  },
+  {
+    "id": "history-six-most-trained",
+    "safeguard": "The six lifts shown are the most-trained, ordered by the card itself",
+    "file": "widgets/kinds/history.ts",
+    "find": "rows: [...exercises].sort((a, b) => b.work_sets - a.work_sets).slice(0, HISTORY_ROWS)",
+    "replace": "rows: exercises.slice(0, HISTORY_ROWS)",
+    "test": "test/history-card.test.ts"
+  },
+  {
+    "id": "history-no-lift-named-is-all-training",
+    "safeguard": "A summary without exercise_id is drawn as all training",
+    "file": "widgets/kinds/history.ts",
+    "find": "if (data.exercise_id != null) {",
+    "replace": "if (data.exercise_id !== null) {",
+    "test": "test/history-card.test.ts"
+  },
+  {
+    "id": "gen-priority-set-gives-way",
+    "safeguard": "A workout over its time gives up extra priority sets, down to the preset's usual sets, before it runs long (F1)",
+    "file": "src/domain/program/generate.ts",
+    "find": "      if (extra < 0) break;\n",
+    "replace": "      break;\n",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-left-out-one-line",
+    "safeguard": "What was left out to fit the time is said once per workout, naming every exercise (F8)",
+    "file": "src/domain/program/generate.ts",
+    "find": "        leftOut.push(CATALOG_BY_ID.get(t.slots[worst].exercise_id)!.name);\n",
+    "replace": "        warnings.push(`${t.name}: to fit about ${minutes} minutes, left out ${CATALOG_BY_ID.get(t.slots[worst].exercise_id)!.name}.`);\n",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-priority-gap-cause",
+    "safeguard": "A priority with no direct work blames equipment only when nothing for it fits; otherwise it names the layout and the indirect work (F2)",
+    "file": "src/domain/program/generate.ts",
+    "find": ": forIt.some((e) => usable(e, input)) ? null : noneBecause(",
+    "replace": ": false ? null : noneBecause(",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-trim-floor-usual",
+    "safeguard": "The clock never takes a priority exercise below the preset's usual sets",
+    "file": "src/domain/program/generate.ts",
+    "find": "if (t.slots[j].sets > usual[j] && (extra",
+    "replace": "if (t.slots[j].sets > 1 && (extra",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-trim-largest-first",
+    "safeguard": "The extra priority set gives way from the largest exercise first",
+    "file": "src/domain/program/generate.ts",
+    "find": "t.slots[j].sets > t.slots[extra].sets))",
+    "replace": "t.slots[j].sets < t.slots[extra].sets))",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-trim-named-in-line",
+    "safeguard": "The one-line-per-workout warning names exercises that gave up their extra priority set",
+    "file": "src/domain/program/generate.ts",
+    "find": "      ...(trimmed.size ? [`dropped the extra priority set from ${listed([...trimmed])}`] : []),\n",
+    "replace": "",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-priority-cites-left-out-slot",
+    "safeguard": "A priority whose own slot was left out gives that slot's reason, not the layout",
+    "file": "src/domain/program/generate.ts",
+    "find": "    const slot = slotLeftOut.get(m);\n",
+    "replace": "    const slot = undefined as { cause: Cause; pattern: Pattern } | undefined;\n",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-cause-beginner",
+    "safeguard": "A slot left out by the beginner filter says so, not equipment",
+    "file": "src/domain/program/generate.ts",
+    "find": "return kit.some(tracked) ? \"beginner\" : \"untracked\";",
+    "replace": "return kit.some(tracked) ? \"equipment\" : \"untracked\";",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-cause-untracked",
+    "safeguard": "When what fits the equipment can't be tracked, the warning says so, not that nothing fits",
+    "file": "src/domain/program/generate.ts",
+    "find": "return kit.some(tracked) ? \"beginner\" : \"untracked\";",
+    "replace": "return kit.some(tracked) ? \"beginner\" : \"equipment\";",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "sub-ties-marked",
+    "safeguard": "Alternatives on the same score are marked as tied, with a notice, so the tie-break order is never read as a ranking (F5)",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "  for (const a of alternatives) a.tied_with = alternatives.filter((b) => b !== a && b.score === a.score).map((b) => b.exercise.id);\n",
+    "replace": "",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-ties-setup-line",
+    "safeguard": "Each tied alternative gets one setup line, so no two read the same unless marked equivalent (F5)",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "  for (const a of alternatives) a.reasons.push(`Setup: ${setupText(a.exercise.name, a.exercise.equipment, owns.length < 2)}`);\n",
+    "replace": "",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-setup-no-equipment",
+    "safeguard": "An alternative that needs no equipment says so; its setup line is never empty",
+    "file": "src/domain/catalog/names.ts",
+    "find": "  if (equipment.length === 0) return \"no equipment\";\n",
+    "replace": "",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-setup-every-alternative",
+    "safeguard": "Every alternative carries a setup line, tied or not, so two that read alike still differ",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "  for (const a of alternatives) a.reasons.push(`Setup:",
+    "replace": "  for (const a of alternatives) if (a.tied_with.length) a.reasons.push(`Setup:",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-equivalent-filled",
+    "safeguard": "Tied alternatives that read the same are marked equivalent",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "  for (const a of alternatives) a.equivalent_to = alternatives.filter(",
+    "replace": "  for (const a of alternatives) a.equivalent_to = [].filter(",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-tie-cut-said",
+    "safeguard": "When the limit cuts through a tie, the TIED_SCORES notice says how many were left off",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "  const cut = last ? ranked.slice(alternatives.length).filter((x) => x.score === last.score).length : 0;",
+    "replace": "  const cut = 0;",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-no-tie-no-notice",
+    "safeguard": "No tie notice when every listed score differs and none was cut",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "  if (tieMessages.length) notices.push(",
+    "replace": "  if (true) notices.push(",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "names-own-machine-movement-word",
+    "safeguard": "'Its own machine' only when the exercise's movement word is in the machine's name: Leg Press Calf Raise still names the leg press (D-34)",
+    "file": "src/domain/catalog/names.ts",
+    "find": " && own.includes(ex.at(-1)!)",
+    "replace": "",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "names-own-machine-only-machines",
+    "safeguard": "Only a machine is an exercise's own: a bar or bench is always named (D-34)",
+    "file": "src/domain/catalog/names.ts",
+    "find": "equipment.length === 1 && EQUIPMENT_NAMES[equipment[0]!].machine",
+    "replace": "equipment.length === 1",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "names-own-machine-one-item",
+    "safeguard": "'Its own machine' only when the setup is that one machine; anything more is named (D-34)",
+    "file": "src/domain/catalog/names.ts",
+    "find": "equipment.length === 1 && EQUIPMENT_NAMES",
+    "replace": "EQUIPMENT_NAMES",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "names-sub-muscles",
+    "safeguard": "Substitution reasons name muscles in words, never by id (D-34)",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "ms.map((m) => MUSCLE_NAMES[m])",
+    "replace": "ms.map((m) => m)",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "names-sub-pattern",
+    "safeguard": "Substitution reasons name the movement in words, never by id (D-34)",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "reasons.push(`Same movement (${PATTERN_NAMES[c.pattern]})`)",
+    "replace": "reasons.push(`Same movement (${c.pattern})`)",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "names-gen-slot-warning",
+    "safeguard": "A left-out slot's warning names movement and muscle in words, never by id (D-34)",
+    "file": "src/domain/program/generate.ts",
+    "find": "`${PATTERN_NAMES[spec.pattern]} exercise for ${MUSCLE_NAMES[spec.target]}`",
+    "replace": "`${spec.pattern} exercise for ${spec.target}`",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "names-gen-priority",
+    "safeguard": "A priority warning names the muscle in words, never by id (D-34)",
+    "file": "src/domain/program/generate.ts",
+    "find": "        : `Priority ${MUSCLE_NAMES[m]} has no direct exercise",
+    "replace": "        : `Priority ${m} has no direct exercise",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "names-card-muscles",
+    "safeguard": "The preview and history cards show muscles by the server's names: 'Calves (soleus)', 'Lower back' (D-34)",
+    "file": "widgets/format.ts",
+    "find": "MUSCLE_NAMES[id as Muscle] ?? ",
+    "replace": "",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "names-own-machine-once",
+    "safeguard": "At most one listed alternative says 'its own machine'; with two, each names its machine so the setup line still sets them apart (D-34)",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": "a.exercise.equipment, owns.length < 2)",
+    "replace": "a.exercise.equipment, true)",
+    "test": "test/display-names.test.ts"
+  },
+  {
+    "id": "cat-nordic-needs-anchor",
+    "safeguard": "A Nordic curl is offered only to a lifter who says they can anchor their ankles (D-39)",
+    "file": "src/domain/catalog/entries/legs.ts",
+    "find": "equipment: [\"nordic_bench\"],",
+    "replace": "equipment: [],",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "cat-preset-no-rare-equipment",
+    "safeguard": "No equipment preset assumes rare equipment (D-39)",
+    "file": "src/domain/catalog/index.ts",
+    "find": "full_commercial_gym: EQUIPMENT.filter((q) => !RARE_EQUIPMENT.includes(q)),",
+    "replace": "full_commercial_gym: EQUIPMENT,",
+    "test": "test/catalog.test.ts"
+  },
+  {
+    "id": "gen-spread-kinds",
+    "safeguard": "Equal choices go to the kind of loaded equipment the week has used least (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "    spread(IMPLEMENT_KIND[e.implement]),",
+    "replace": "    0,",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-bodyweight-waits",
+    "safeguard": "A bodyweight lift waits behind a loaded lift that ranks the same (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "(kind === \"bodyweight\" ? Number.MAX_SAFE_INTEGER : (kinds.get(kind) ?? 0))",
+    "replace": "(kinds.get(kind) ?? 0)",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-preferred-kinds",
+    "safeguard": "A lifter's preferred kinds of equipment are taken wherever one fits (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "input.preferredKinds.has(IMPLEMENT_KIND[e.implement]) && (spec.role !== \"main\" || e.priority <= 2) ? 0 : 1,",
+    "replace": "1,",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-preferred-kinds-said",
+    "safeguard": "A plan built on preferred kinds says so (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "if (input.preferredKinds.size) {",
+    "replace": "if (false) {",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-variation-keeps-unusual-behind",
+    "safeguard": "A variation counts standard and common versions alike, and keeps unusual lifts behind them (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "input.variation === 0 ? e.priority : Math.max(e.priority, 2),",
+    "replace": "input.variation === 0 ? e.priority : 0,",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-variation-own-order",
+    "safeguard": "Each variation takes equal choices in its own order, so it is another plan (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "input.variation === 0 ? 0 : shuffled(e.id, input.variation),",
+    "replace": "0,",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-variation-said",
+    "safeguard": "A variation says which one it is (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "if (input.variation !== 0)",
+    "replace": "if (false)",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "tool-saved-preferred-kinds",
+    "safeguard": "A draft uses the kinds of equipment saved on the profile unless it names its own (D-40)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "prefer_implements: asked!.generate.prefer_implements ?? defaults?.preferred_implements,",
+    "replace": "prefer_implements: asked!.generate.prefer_implements,",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "tool-variation-passed",
+    "safeguard": "program_preview drafts the variation it was asked for (D-40)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "const from = g.variation ?? 0;",
+    "replace": "const from = 0;",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "profile-preferred-kinds-read",
+    "safeguard": "Saved preferred kinds of equipment are read back from the profile (D-40)",
+    "file": "src/domain/profile.ts",
+    "find": ", [\"preferred_implements\", obj.preferred_implements]] as const",
+    "replace": "] as const",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "gen-preferred-kinds-main-standard",
+    "safeguard": "A preferred kind never makes an unusual lift a main lift (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "(spec.role !== \"main\" || e.priority <= 2)",
+    "replace": "true",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-no-lift-twice-in-workout",
+    "safeguard": "A workout never holds a lift twice: the slot takes its next choice (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "const free = could.filter((e) => !today.has(e.id));",
+    "replace": "const free = could;",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-only-lift-kept-for-its-slot",
+    "safeguard": "A slot's only possible lift is left for that slot, so a variation never loses it (D-40)",
+    "file": "src/domain/program/generate.ts",
+    "find": "const fits = unspoken.length ? unspoken : free;",
+    "replace": "const fits = free;",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "cat-adjustable-bench-lies-flat",
+    "safeguard": "An adjustable bench counts as a flat bench (D-41)",
+    "file": "src/domain/catalog/index.ts",
+    "find": "for (const q of [...have]) for (const also of ALSO_SERVES_AS[q] ?? []) have.add(also);",
+    "replace": "void ALSO_SERVES_AS;",
+    "test": "test/catalog.test.ts"
+  },
+  {
+    "id": "gen-gaps-in-one-line",
+    "safeguard": "Slots nothing fits are said in one line, not one per slot (D-41)",
+    "file": "src/domain/program/generate.ts",
+    "find": "if (pick.cause === \"equipment\") {",
+    "replace": "if (false) {",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-gap-names-a-way",
+    "safeguard": "The line names one way to add each left-out slot (D-41)",
+    "file": "src/domain/program/generate.ts",
+    "find": "need ? ` (one way to add it: ${need})` : \"\"",
+    "replace": "\"\"",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-gap-way-skips-excluded",
+    "safeguard": "No equipment is suggested for a lift the lifter excluded (D-41)",
+    "file": "src/domain/program/generate.ts",
+    "find": "!input.excludedIds.has(e.id) && tracked(e) && suitsStart(e, input, beginner) && missing(e).length > 0",
+    "replace": "tracked(e) && suitsStart(e, input, beginner) && missing(e).length > 0",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-gap-workout-named-once",
+    "safeguard": "A workout is named once in the left-out line however many of its slots are missing (D-41)",
+    "file": "src/domain/program/generate.ts",
+    "find": "if (!gap.workouts.includes(t.name)) gap.workouts.push(t.name);",
+    "replace": "gap.workouts.push(t.name);",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-gap-way-home-first",
+    "safeguard": "Home equipment is suggested before a machine that does the same job (D-41)",
+    "file": "src/domain/program/generate.ts",
+    "find": "missing(a).length - missing(b).length || awayFromHome(a) - awayFromHome(b) || a.priority - b.priority",
+    "replace": "missing(a).length - missing(b).length || a.priority - b.priority",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "gen-gap-long-list-no-ways",
+    "safeguard": "A long left-out line carries no per-slot suggestions (D-41)",
+    "file": "src/domain/program/generate.ts",
+    "find": "gaps.size > MOST_GAPS_WITH_A_WAY ? null : wouldNeed(spec, input, beginner)",
+    "replace": "wouldNeed(spec, input, beginner)",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "prev-replaced-draft-closed",
+    "safeguard": "A draft that takes another's place closes it in the same save (D-42)",
+    "file": "src/storage/programs.ts",
+    "find": "closing.push(db.prepare(\"UPDATE program_preview SET expires_at = ? WHERE user_id = ? AND id = ? AND expires_at > ?\").bind(now, userId, input.replaces_preview_id, now));",
+    "replace": "void closing;",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prev-replaced-confirmation-withdrawn",
+    "safeguard": "The replaced draft's confirmation is withdrawn with it (D-42)",
+    "file": "src/storage/programs.ts",
+    "find": "withdrawn.push(confirmations.withdraw(db, userId, intentFor(input.replaces_preview_id, old.digest), now));",
+    "replace": "void withdrawn;",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prev-request-kept",
+    "safeguard": "A draft keeps the answers it was made with, profile defaults included (D-42)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "asked = { ...asked!, generate: g };",
+    "replace": "void g;",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prev-another-keeps-answers",
+    "safeguard": "Another version reads the draft's own answers, not today's profile (D-42)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "const defaults = before ? null : prefs;",
+    "replace": "const defaults = prefs;",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prev-another-must-differ",
+    "safeguard": "Another version is never the same lifts as the draft it replaces (D-42)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "if (tried.ok && before && lifts(tried.data.plan) === lifts(before)) continue;",
+    "replace": "",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "prev-another-goes-alone",
+    "safeguard": "another_version_of can't be mixed with edit_active (D-42)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "if (args.edit_active !== undefined) return fail(\"INVALID_INPUT\", \"Pass another_version_of alone: the draft remembers whether it edits the active program.\");",
+    "replace": "",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "card-another-tells-assistant",
+    "safeguard": "The assistant is told the lifter is looking at another version (D-42)",
+    "file": "widgets/kinds/preview.ts",
+    "find": "tell(versionNote({ preview_id: preview.preview_id, replaced_preview_id: was, variation }));",
+    "replace": "void was; void variation;",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-replaced-draft-not-shown-again",
+    "safeguard": "A draft the card replaced is never shown again when the host re-delivers it (D-42)",
+    "file": "widgets/kinds/preview.ts",
+    "find": "if (replaced.has(result.data.preview_id)) return true;",
+    "replace": "void replaced;",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-another-only-for-generated",
+    "safeguard": "Another version is offered only for a draft that says which variation it is (D-42)",
+    "file": "widgets/kinds/preview.ts",
+    "find": "!onlyVersion && typeof preview.variation === \"number\";",
+    "replace": "!onlyVersion;",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-another-own-label",
+    "safeguard": "Only the button that was pressed says what it is doing (D-42)",
+    "file": "widgets/kinds/preview.ts",
+    "find": "label: (doing === \"activate\" && busy()) || go.label }",
+    "replace": "label: busy() || go.label }",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-no-other-version-button-goes",
+    "safeguard": "A plan with no other version stops offering one, and keeps Activate (D-42)",
+    "file": "widgets/kinds/preview.ts",
+    "find": "!previewOver && !onlyVersion &&",
+    "replace": "!previewOver &&",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "card-closed-draft-no-other-version",
+    "safeguard": "A closed draft offers no other version (D-42)",
+    "file": "widgets/kinds/preview.ts",
+    "find": "const offered = !out && !activated && !previewOver &&",
+    "replace": "const offered = !out && !activated &&",
+    "test": "test/widget-controller.test.ts"
+  },
+  {
+    "id": "prev-another-back-to-standard",
+    "safeguard": "Another version goes back to the standard plan when no later variation differs (D-42)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "(_, i) => (from + 1 + i) % 100), 0])]",
+    "replace": "(_, i) => (from + 1 + i) % 100)])]",
+    "test": "test/program-tools.test.ts"
+  },
+  {
+    "id": "audit2-token-every-name",
+    "safeguard": "A token request is known only if none of the client names it gives is a stranger's web address (D-43)",
+    "file": "src/index.ts",
+    "find": "names.length > 0 && names.every((name) =>",
+    "replace": "names.length > 0 && names.some((name) =>",
+    "test": "test/token-endpoint.test.ts"
+  },
+  {
+    "id": "audit2-token-issuer-utf8",
+    "safeguard": "A client assertion's issuer is read as UTF-8, as the provider reads it (D-43)",
+    "file": "src/index.ts",
+    "find": "JSON.parse(new TextDecoder().decode(bytes))",
+    "replace": "JSON.parse(String.fromCharCode(...bytes))",
+    "test": "test/token-endpoint.test.ts"
+  },
+  {
+    "id": "tool-activate-destructive",
+    "safeguard": "program_activate is marked destructive, so the app is asked to check with the lifter first (D-43)",
+    "file": "src/mcp/tools/programs.ts",
+    "find": "annotations: { ...WRITE, destructiveHint: true, idempotentHint: false },",
+    "replace": "annotations: { ...WRITE, idempotentHint: false },",
+    "test": "test/workout-tools.test.ts"
+  },
+  {
+    "id": "cat-cable-belt-squat-needs-belt",
+    "safeguard": "A cable belt squat is given only to a lifter who says they have a belt for it (D-44)",
+    "file": "src/domain/catalog/entries/legs.ts",
+    "find": "equipment: [\"cable_station\", \"dip_belt\"],",
+    "replace": "equipment: [\"cable_station\"],",
+    "test": "test/program-generate.test.ts"
+  },
+  {
+    "id": "cat-dip-belt-in-no-preset",
+    "safeguard": "No equipment preset assumes a dip belt (D-44)",
+    "file": "src/domain/catalog/index.ts",
+    "find": "[\"nordic_bench\", \"dip_belt\"]",
+    "replace": "[\"nordic_bench\"]",
+    "test": "test/catalog.test.ts"
+  },
+  {
+    "id": "cat-belt-squat-bare-name-ambiguous",
+    "safeguard": "'belt squat' alone names neither the machine nor the cable lift (D-44)",
+    "file": "src/domain/catalog/entries/legs.ts",
+    "find": "name: \"Machine Belt Squat\",",
+    "replace": "name: \"Belt Squat\",",
+    "test": "test/catalog.test.ts"
+  },
+  {
+    "id": "sub-cable-belt-squat-needs-belt",
+    "safeguard": "A cable belt squat is offered as a substitute only to a lifter who says they have a belt (D-44)",
+    "file": "src/domain/catalog/entries/legs.ts",
+    "find": "equipment: [\"cable_station\", \"dip_belt\"],",
+    "replace": "equipment: [\"cable_station\"],",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "sub-unknown-equipment-no-rare",
+    "safeguard": "With equipment unknown, substitution offers nothing that needs rare equipment (D-39, D-44)",
+    "file": "src/domain/catalog/substitute.ts",
+    "find": " : !c.equipment.some((item) => RARE_EQUIPMENT.includes(item))) &&",
+    "replace": " : true) &&",
+    "test": "test/substitute.test.ts"
+  },
+  {
+    "id": "register-size-cap",
+    "safeguard": "A self-registration over 8 KiB is refused before the provider stores it",
+    "file": "src/index.ts",
+    "find": "const MAX_REGISTRATION_BYTES = 8 * 1024;",
+    "replace": "const MAX_REGISTRATION_BYTES = 1048576;",
+    "test": "test/registration-limits.test.ts"
+  },
+  {
+    "id": "register-size-counted-streamed",
+    "safeguard": "A registration's size is counted as it arrives, not taken from Content-Length",
+    "file": "src/index.ts",
+    "find": "    if (size > MAX_REGISTRATION_BYTES) {",
+    "replace": "    if (false) {",
+    "test": "test/registration-limits.test.ts"
+  },
+  {
+    "id": "ipv6-per-network",
+    "safeguard": "An IPv6 caller is limited per /64 network, not per address",
+    "file": "src/index.ts",
+    "find": "  const ip = clientNetwork(address);",
+    "replace": "  const ip = address;",
+    "test": "test/registration-limits.test.ts"
+  },
+  {
+    "id": "register-total-cap",
+    "safeguard": "Self-registrations from all callers together are capped, on a limiter of their own",
+    "file": "src/index.ts",
+    "find": "      if (request.headers.get(\"cf-connecting-ip\") && !(await env.REGISTER_TOTAL_LIMITER.limit({ key: \"all\" })).success) return tooManyApps();",
+    "replace": "",
+    "test": "test/registration-total.test.ts"
+  },
+  {
+    "id": "register-total-after-size",
+    "safeguard": "An oversized registration is refused before it is counted in the total",
+    "file": "src/index.ts",
+    "find": "      if (bounded instanceof Response) return bounded;\n      // All callers together",
+    "replace": "      if (bounded instanceof Response && (await env.REGISTER_TOTAL_LIMITER.limit({ key: \"all\" })).success) return bounded;\n      // All callers together",
+    "test": "test/registration-total.test.ts"
+  }
+]

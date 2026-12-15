@@ -1,0 +1,127 @@
+{
+ "toolInput": {},
+ "toolResult": {
+  "envelope": {
+   "ok": true,
+   "schema_version": "1.0",
+   "request_id": "req_fixture",
+   "data": {
+    "session_id": "ses_8c05a1327577437c8bab",
+    "version": 5,
+    "groups": [
+     {
+      "exercise_occurrence_id": "sx_f4700d9b24d147c4ad6d",
+      "exercise_id": "ex_bb_bench",
+      "exercise_name": "Barbell Bench Press",
+      "ordinal": 1,
+      "sets": [
+       {
+        "set_id": "set_fixture01",
+        "ordinal": 1,
+        "revision": 1,
+        "voided": false,
+        "reps": 10,
+        "set_type": "warmup",
+        "load": {
+         "value": 95,
+         "unit": "lb",
+         "basis": "total_external"
+        },
+        "rir": null,
+        "rpe": null,
+        "rpe_scale": null,
+        "duration_seconds": null,
+        "distance": null,
+        "completed": true,
+        "notes": null,
+        "side": null
+       },
+       {
+        "set_id": "set_fixture02",
+        "ordinal": 2,
+        "revision": 1,
+        "voided": false,
+        "reps": 8,
+        "set_type": "working",
+        "load": {
+         "value": 185,
+         "unit": "lb",
+         "basis": "total_external"
+        },
+        "rir": 2,
+        "rpe": null,
+        "rpe_scale": null,
+        "duration_seconds": null,
+        "distance": null,
+        "completed": true,
+        "notes": null,
+        "side": null
+       }
+      ]
+     },
+     {
+      "exercise_occurrence_id": "sx_15e5b41cc0a04e599ebc",
+      "exercise_id": "ex_db_incline",
+      "exercise_name": "Incline Dumbbell Press (neutral grip, 30 degrees)",
+      "ordinal": 2,
+      "sets": [
+       {
+        "set_id": "set_fixture01",
+        "ordinal": 1,
+        "revision": 1,
+        "voided": false,
+        "reps": 10,
+        "set_type": "working",
+        "load": {
+         "value": 60,
+         "unit": "lb",
+         "basis": "per_hand"
+        },
+        "rir": 2,
+        "rpe": null,
+        "rpe_scale": null,
+        "duration_seconds": null,
+        "distance": null,
+        "completed": true,
+        "notes": null,
+        "side": null
+       },
+       {
+        "set_id": "set_fixture02",
+        "ordinal": 2,
+        "revision": 1,
+        "voided": false,
+        "reps": 9,
+        "set_type": "working",
+        "load": {
+         "value": 60,
+         "unit": "lb",
+         "basis": "per_hand"
+        },
+        "rir": 2,
+        "rpe": null,
+        "rpe_scale": null,
+        "duration_seconds": null,
+        "distance": null,
+        "completed": true,
+        "notes": null,
+        "side": null
+       }
+      ]
+     }
+    ]
+   },
+   "warnings": []
+  }
+ },
+ "toolCalls": {
+  "workout_history": [
+   {
+    "error": {
+     "code": -32000,
+     "message": "network down"
+    }
+   }
+  ]
+ }
+}

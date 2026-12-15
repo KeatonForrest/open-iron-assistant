@@ -1,0 +1,74 @@
+{
+  "toolInput": {},
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_8604250bd82d4554a0d0",
+      "data": {
+        "open_sessions": [],
+        "next": null,
+        "program": null,
+        "hint": "No active program. Offer to build one with program_preview, or log an ad hoc workout.",
+        "setup": {
+          "steps": [
+            {
+              "id": "weight_unit",
+              "label": "Units",
+              "question": "Do you lift in lb or kg?",
+              "status": "done"
+            },
+            {
+              "id": "timezone",
+              "label": "Timezone",
+              "question": "Which timezone are you in?",
+              "status": "done"
+            },
+            {
+              "id": "equipment",
+              "label": "Equipment",
+              "question": "Where do you train: a full commercial gym, a home barbell setup, dumbbells and a bench, or bodyweight only?",
+              "status": "done"
+            },
+            {
+              "id": "experience",
+              "label": "Experience",
+              "question": "How long have you been training consistently?",
+              "optional": true,
+              "status": "needed"
+            },
+            {
+              "id": "goal",
+              "label": "Goal",
+              "question": "What are you training for: size, strength or general fitness?",
+              "optional": true,
+              "status": "needed"
+            },
+            {
+              "id": "program",
+              "label": "Program",
+              "question": "How many days a week can you train, and about how long each time? Lifters Ledger will draft a program for you to review.",
+              "status": "needed"
+            },
+            {
+              "id": "starting_weights",
+              "label": "Starting weights",
+              "question": "Do you know roughly what you lift on your main lifts? A recent weight and reps for each is enough; skip any you're not sure of.",
+              "optional": true,
+              "status": "needed"
+            },
+            {
+              "id": "first_workout",
+              "label": "First workout",
+              "question": "Ready to train? Ask what to lift today.",
+              "status": "needed"
+            }
+          ],
+          "next": "experience",
+          "how": "This lifter is still setting up. Ask the needed steps in order, one short message at a time; steps that go together (unit and timezone, experience and goal) can share one. Save each answer with profile_update before the next question and never guess one. A step marked optional can be skipped if the lifter prefers; next already skips one they moved past. For the program step, draft a program with program_preview from their answer and show it before activating. For starting weights, ask about the first exercise or two of each workout in the program and save each answer with reference_set; skip what the lifter doesn't know."
+        }
+      },
+      "warnings": []
+    }
+  }
+}

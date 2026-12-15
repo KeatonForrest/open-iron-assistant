@@ -1,0 +1,69 @@
+{
+  "toolInput": {},
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_708e6efb550944aa9b47",
+      "data": {
+        "session_id": "ses_b794f23c5c3c4c69ba91",
+        "version": 5,
+        "status": "completed",
+        "ended_at": "2026-12-09T17:17:00.000Z",
+        "set_count": 7,
+        "summary": {
+          "title": "Lower A",
+          "exercises": [
+            {
+              "exercise_name": "Back Squat",
+              "work_sets_logged": 3,
+              "sets_prescribed": 3
+            },
+            {
+              "exercise_name": "Cable Pull-Through",
+              "work_sets_logged": 2,
+              "sets_prescribed": 3
+            },
+            {
+              "exercise_name": "Lying Leg Curl",
+              "work_sets_logged": 0,
+              "sets_prescribed": 2
+            },
+            {
+              "exercise_name": "Leg Extension",
+              "work_sets_logged": 2,
+              "sets_prescribed": 2
+            },
+            {
+              "exercise_name": "Standing Calf Raise",
+              "work_sets_logged": 0,
+              "sets_prescribed": 3
+            }
+          ],
+          "against_program": {
+            "work_sets_logged": 7,
+            "work_sets_prescribed": 13,
+            "exercises_short": 3
+          }
+        },
+        "next_workout": {
+          "name": "Upper B",
+          "position": "3 of 4"
+        }
+      },
+      "warnings": [
+        "Logged 7 of 13 prescribed work sets (3 exercises short). If you skipped work, 'partial' keeps the record honest."
+      ]
+    }
+  },
+  "hostContext": {
+    "toolInfo": {
+      "tool": {
+        "name": "workout_complete",
+        "inputSchema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

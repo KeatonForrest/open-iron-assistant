@@ -1,0 +1,867 @@
+{
+  "toolInput": {},
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_52cf282780784584b51a",
+      "data": {
+        "timezone": "America/Los_Angeles",
+        "exercise_id": null,
+        "period": {
+          "from_date": "2026-11-02",
+          "to_date": "2026-11-29",
+          "weeks": 4
+        },
+        "weeks": [
+          {
+            "from_date": "2026-11-02",
+            "to_date": "2026-11-08",
+            "workouts": 4,
+            "direct_sets": {
+              "quads": 8,
+              "glutes": 12,
+              "hamstrings": 10,
+              "calves_soleus": 6,
+              "abs": 3,
+              "chest": 6,
+              "lats": 12,
+              "upper_back": 6,
+              "side_delts": 6,
+              "rear_delts": 3,
+              "biceps": 4,
+              "calves_gastrocnemius": 3,
+              "triceps": 2
+            }
+          },
+          {
+            "from_date": "2026-11-09",
+            "to_date": "2026-11-15",
+            "workouts": 4,
+            "direct_sets": {
+              "quads": 8,
+              "glutes": 12,
+              "hamstrings": 10,
+              "calves_soleus": 6,
+              "abs": 3,
+              "chest": 6,
+              "lats": 12,
+              "upper_back": 6,
+              "side_delts": 6,
+              "rear_delts": 3,
+              "biceps": 4,
+              "calves_gastrocnemius": 3,
+              "triceps": 2
+            }
+          },
+          {
+            "from_date": "2026-11-16",
+            "to_date": "2026-11-22",
+            "workouts": 4,
+            "direct_sets": {
+              "quads": 8,
+              "glutes": 12,
+              "hamstrings": 10,
+              "calves_soleus": 6,
+              "abs": 3,
+              "chest": 6,
+              "lats": 12,
+              "upper_back": 6,
+              "side_delts": 6,
+              "rear_delts": 3,
+              "biceps": 4,
+              "calves_gastrocnemius": 3,
+              "triceps": 2
+            }
+          },
+          {
+            "from_date": "2026-11-23",
+            "to_date": "2026-11-29",
+            "workouts": 4,
+            "direct_sets": {
+              "quads": 8,
+              "glutes": 12,
+              "hamstrings": 8,
+              "chest": 6,
+              "lats": 12,
+              "upper_back": 6,
+              "side_delts": 6,
+              "rear_delts": 3,
+              "biceps": 4,
+              "calves_gastrocnemius": 3,
+              "calves_soleus": 3,
+              "triceps": 2
+            }
+          }
+        ],
+        "exercises": [
+          {
+            "exercise_id": "ex_leg_press",
+            "exercise_name": "45-Degree Leg Press",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 55,
+              "reps": 6,
+              "local_date": "2026-11-27"
+            },
+            "by_week": [
+              {
+                "value": 40,
+                "reps": 6,
+                "local_date": "2026-11-06"
+              },
+              {
+                "value": 45,
+                "reps": 7,
+                "local_date": "2026-11-13"
+              },
+              {
+                "value": 50,
+                "reps": 8,
+                "local_date": "2026-11-20"
+              },
+              {
+                "value": 55,
+                "reps": 6,
+                "local_date": "2026-11-27"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_bb_back_squat",
+            "exercise_name": "Back Squat",
+            "load_basis": "total_external",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 55,
+              "reps": 7,
+              "local_date": "2026-11-24"
+            },
+            "by_week": [
+              {
+                "value": 40,
+                "reps": 7,
+                "local_date": "2026-11-03"
+              },
+              {
+                "value": 45,
+                "reps": 8,
+                "local_date": "2026-11-10"
+              },
+              {
+                "value": 50,
+                "reps": 6,
+                "local_date": "2026-11-17"
+              },
+              {
+                "value": 55,
+                "reps": 7,
+                "local_date": "2026-11-24"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_bb_bench",
+            "exercise_name": "Barbell Bench Press",
+            "load_basis": "total_external",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 55,
+              "reps": 6,
+              "local_date": "2026-11-23"
+            },
+            "by_week": [
+              {
+                "value": 40,
+                "reps": 6,
+                "local_date": "2026-11-02"
+              },
+              {
+                "value": 45,
+                "reps": 7,
+                "local_date": "2026-11-09"
+              },
+              {
+                "value": 50,
+                "reps": 8,
+                "local_date": "2026-11-16"
+              },
+              {
+                "value": 55,
+                "reps": 6,
+                "local_date": "2026-11-23"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_bb_row",
+            "exercise_name": "Barbell Row",
+            "load_basis": "total_external",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 160,
+              "reps": 7,
+              "local_date": "2026-11-23"
+            },
+            "by_week": [
+              {
+                "value": 145,
+                "reps": 7,
+                "local_date": "2026-11-02"
+              },
+              {
+                "value": 150,
+                "reps": 8,
+                "local_date": "2026-11-09"
+              },
+              {
+                "value": 155,
+                "reps": 6,
+                "local_date": "2026-11-16"
+              },
+              {
+                "value": 160,
+                "reps": 7,
+                "local_date": "2026-11-23"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_cable_lateral_raise",
+            "exercise_name": "Cable Lateral Raise",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 100,
+              "reps": 14,
+              "local_date": "2026-11-26"
+            },
+            "by_week": [
+              {
+                "value": 85,
+                "reps": 14,
+                "local_date": "2026-11-05"
+              },
+              {
+                "value": 90,
+                "reps": 12,
+                "local_date": "2026-11-12"
+              },
+              {
+                "value": 95,
+                "reps": 13,
+                "local_date": "2026-11-19"
+              },
+              {
+                "value": 100,
+                "reps": 14,
+                "local_date": "2026-11-26"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_cable_pull_through",
+            "exercise_name": "Cable Pull-Through",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 160,
+              "reps": 10,
+              "local_date": "2026-11-24"
+            },
+            "by_week": [
+              {
+                "value": 145,
+                "reps": 10,
+                "local_date": "2026-11-03"
+              },
+              {
+                "value": 150,
+                "reps": 8,
+                "local_date": "2026-11-10"
+              },
+              {
+                "value": 155,
+                "reps": 9,
+                "local_date": "2026-11-17"
+              },
+              {
+                "value": 160,
+                "reps": 10,
+                "local_date": "2026-11-24"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_db_lateral_raise",
+            "exercise_name": "Dumbbell Lateral Raise",
+            "load_basis": "per_hand",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 100,
+              "reps": 12,
+              "local_date": "2026-11-23"
+            },
+            "by_week": [
+              {
+                "value": 85,
+                "reps": 12,
+                "local_date": "2026-11-02"
+              },
+              {
+                "value": 90,
+                "reps": 13,
+                "local_date": "2026-11-09"
+              },
+              {
+                "value": 95,
+                "reps": 14,
+                "local_date": "2026-11-16"
+              },
+              {
+                "value": 100,
+                "reps": 12,
+                "local_date": "2026-11-23"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_face_pull",
+            "exercise_name": "Face Pull",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 70,
+              "reps": 12,
+              "local_date": "2026-11-26"
+            },
+            "by_week": [
+              {
+                "value": 55,
+                "reps": 12,
+                "local_date": "2026-11-05"
+              },
+              {
+                "value": 60,
+                "reps": 13,
+                "local_date": "2026-11-12"
+              },
+              {
+                "value": 65,
+                "reps": 14,
+                "local_date": "2026-11-19"
+              },
+              {
+                "value": 70,
+                "reps": 12,
+                "local_date": "2026-11-26"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_bb_incline_bench",
+            "exercise_name": "Incline Barbell Bench Press",
+            "load_basis": "total_external",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 55,
+              "reps": 8,
+              "local_date": "2026-11-26"
+            },
+            "by_week": [
+              {
+                "value": 40,
+                "reps": 8,
+                "local_date": "2026-11-05"
+              },
+              {
+                "value": 45,
+                "reps": 6,
+                "local_date": "2026-11-12"
+              },
+              {
+                "value": 50,
+                "reps": 7,
+                "local_date": "2026-11-19"
+              },
+              {
+                "value": 55,
+                "reps": 8,
+                "local_date": "2026-11-26"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_lat_pulldown",
+            "exercise_name": "Lat Pulldown",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 130,
+              "reps": 10,
+              "local_date": "2026-11-23"
+            },
+            "by_week": [
+              {
+                "value": 115,
+                "reps": 10,
+                "local_date": "2026-11-02"
+              },
+              {
+                "value": 120,
+                "reps": 8,
+                "local_date": "2026-11-09"
+              },
+              {
+                "value": 125,
+                "reps": 9,
+                "local_date": "2026-11-16"
+              },
+              {
+                "value": 130,
+                "reps": 10,
+                "local_date": "2026-11-23"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_pull_up",
+            "exercise_name": "Pull-Up",
+            "load_basis": "bodyweight",
+            "unit": null,
+            "work_sets": 12,
+            "best": {
+              "value": null,
+              "reps": 8,
+              "local_date": "2026-11-19"
+            },
+            "by_week": [
+              {
+                "value": null,
+                "reps": 6,
+                "local_date": "2026-11-05"
+              },
+              {
+                "value": null,
+                "reps": 7,
+                "local_date": "2026-11-12"
+              },
+              {
+                "value": null,
+                "reps": 8,
+                "local_date": "2026-11-19"
+              },
+              {
+                "value": null,
+                "reps": 6,
+                "local_date": "2026-11-26"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_cable_row",
+            "exercise_name": "Seated Cable Row",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 130,
+              "reps": 9,
+              "local_date": "2026-11-26"
+            },
+            "by_week": [
+              {
+                "value": 115,
+                "reps": 9,
+                "local_date": "2026-11-05"
+              },
+              {
+                "value": 120,
+                "reps": 10,
+                "local_date": "2026-11-12"
+              },
+              {
+                "value": 125,
+                "reps": 8,
+                "local_date": "2026-11-19"
+              },
+              {
+                "value": 130,
+                "reps": 9,
+                "local_date": "2026-11-26"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_single_leg_rdl",
+            "exercise_name": "Single-Leg Romanian Deadlift",
+            "load_basis": "per_hand",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 160,
+              "reps": 9,
+              "local_date": "2026-11-27"
+            },
+            "by_week": [
+              {
+                "value": 145,
+                "reps": 9,
+                "local_date": "2026-11-06"
+              },
+              {
+                "value": 150,
+                "reps": 10,
+                "local_date": "2026-11-13"
+              },
+              {
+                "value": 155,
+                "reps": 8,
+                "local_date": "2026-11-20"
+              },
+              {
+                "value": 160,
+                "reps": 9,
+                "local_date": "2026-11-27"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_standing_calf_raise",
+            "exercise_name": "Standing Calf Raise",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 70,
+              "reps": 14,
+              "local_date": "2026-11-24"
+            },
+            "by_week": [
+              {
+                "value": 55,
+                "reps": 14,
+                "local_date": "2026-11-03"
+              },
+              {
+                "value": 60,
+                "reps": 12,
+                "local_date": "2026-11-10"
+              },
+              {
+                "value": 65,
+                "reps": 13,
+                "local_date": "2026-11-17"
+              },
+              {
+                "value": 70,
+                "reps": 14,
+                "local_date": "2026-11-24"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_cable_crunch",
+            "exercise_name": "Cable Crunch",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 9,
+            "best": {
+              "value": 65,
+              "reps": 12,
+              "local_date": "2026-11-20"
+            },
+            "by_week": [
+              {
+                "value": 55,
+                "reps": 13,
+                "local_date": "2026-11-06"
+              },
+              {
+                "value": 60,
+                "reps": 14,
+                "local_date": "2026-11-13"
+              },
+              {
+                "value": 65,
+                "reps": 12,
+                "local_date": "2026-11-20"
+              },
+              null
+            ]
+          },
+          {
+            "exercise_id": "ex_seated_calf_raise",
+            "exercise_name": "Seated Calf Raise",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 9,
+            "best": {
+              "value": 95,
+              "reps": 14,
+              "local_date": "2026-11-20"
+            },
+            "by_week": [
+              {
+                "value": 85,
+                "reps": 12,
+                "local_date": "2026-11-06"
+              },
+              {
+                "value": 90,
+                "reps": 13,
+                "local_date": "2026-11-13"
+              },
+              {
+                "value": 95,
+                "reps": 14,
+                "local_date": "2026-11-20"
+              },
+              null
+            ]
+          },
+          {
+            "exercise_id": "ex_bb_curl",
+            "exercise_name": "Barbell Curl",
+            "load_basis": "total_external",
+            "unit": "lb",
+            "work_sets": 8,
+            "best": {
+              "value": 175,
+              "reps": 12,
+              "local_date": "2026-11-23"
+            },
+            "by_week": [
+              {
+                "value": 160,
+                "reps": 12,
+                "local_date": "2026-11-02"
+              },
+              {
+                "value": 165,
+                "reps": 10,
+                "local_date": "2026-11-09"
+              },
+              {
+                "value": 170,
+                "reps": 11,
+                "local_date": "2026-11-16"
+              },
+              {
+                "value": 175,
+                "reps": 12,
+                "local_date": "2026-11-23"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_db_curl",
+            "exercise_name": "Dumbbell Curl",
+            "load_basis": "per_hand",
+            "unit": "lb",
+            "work_sets": 8,
+            "best": {
+              "value": 175,
+              "reps": 11,
+              "local_date": "2026-11-26"
+            },
+            "by_week": [
+              {
+                "value": 160,
+                "reps": 11,
+                "local_date": "2026-11-05"
+              },
+              {
+                "value": 165,
+                "reps": 12,
+                "local_date": "2026-11-12"
+              },
+              {
+                "value": 170,
+                "reps": 10,
+                "local_date": "2026-11-19"
+              },
+              {
+                "value": 175,
+                "reps": 11,
+                "local_date": "2026-11-26"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_leg_extension",
+            "exercise_name": "Leg Extension",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 8,
+            "best": {
+              "value": 100,
+              "reps": 11,
+              "local_date": "2026-11-24"
+            },
+            "by_week": [
+              {
+                "value": 85,
+                "reps": 11,
+                "local_date": "2026-11-03"
+              },
+              {
+                "value": 90,
+                "reps": 12,
+                "local_date": "2026-11-10"
+              },
+              {
+                "value": 95,
+                "reps": 10,
+                "local_date": "2026-11-17"
+              },
+              {
+                "value": 100,
+                "reps": 11,
+                "local_date": "2026-11-24"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_lying_leg_curl",
+            "exercise_name": "Lying Leg Curl",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 8,
+            "best": {
+              "value": 130,
+              "reps": 10,
+              "local_date": "2026-11-24"
+            },
+            "by_week": [
+              {
+                "value": 115,
+                "reps": 10,
+                "local_date": "2026-11-03"
+              },
+              {
+                "value": 120,
+                "reps": 11,
+                "local_date": "2026-11-10"
+              },
+              {
+                "value": 125,
+                "reps": 12,
+                "local_date": "2026-11-17"
+              },
+              {
+                "value": 130,
+                "reps": 10,
+                "local_date": "2026-11-24"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_triceps_pushdown",
+            "exercise_name": "Triceps Pushdown",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 8,
+            "best": {
+              "value": 70,
+              "reps": 11,
+              "local_date": "2026-11-23"
+            },
+            "by_week": [
+              {
+                "value": 55,
+                "reps": 11,
+                "local_date": "2026-11-02"
+              },
+              {
+                "value": 60,
+                "reps": 12,
+                "local_date": "2026-11-09"
+              },
+              {
+                "value": 65,
+                "reps": 10,
+                "local_date": "2026-11-16"
+              },
+              {
+                "value": 70,
+                "reps": 11,
+                "local_date": "2026-11-23"
+              }
+            ]
+          },
+          {
+            "exercise_id": "ex_seated_leg_curl",
+            "exercise_name": "Seated Leg Curl",
+            "load_basis": "machine_display",
+            "unit": "lb",
+            "work_sets": 6,
+            "best": {
+              "value": 125,
+              "reps": 11,
+              "local_date": "2026-11-20"
+            },
+            "by_week": [
+              {
+                "value": 115,
+                "reps": 12,
+                "local_date": "2026-11-06"
+              },
+              {
+                "value": 120,
+                "reps": 10,
+                "local_date": "2026-11-13"
+              },
+              {
+                "value": 125,
+                "reps": 11,
+                "local_date": "2026-11-20"
+              },
+              null
+            ]
+          }
+        ],
+        "other_sets": {},
+        "not_completed_sets": 0,
+        "sessions": {
+          "started": 16,
+          "finished_per_week": 4,
+          "by_status": {
+            "in_progress": 0,
+            "completed": 15,
+            "partial": 1,
+            "abandoned": 0
+          }
+        },
+        "prescribed_vs_performed": {
+          "program_workouts": 16,
+          "work_sets_prescribed": 240,
+          "work_sets_logged": 232,
+          "workouts_short": 1
+        }
+      },
+      "warnings": []
+    }
+  },
+  "hostContext": {
+    "toolInfo": {
+      "tool": {
+        "name": "training_summary",
+        "inputSchema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+ "toolInput": {},
+ "toolResult": {
+  "envelope": {
+   "ok": true,
+   "schema_version": "1.0",
+   "request_id": "req_fixture",
+   "data": {
+    "open_sessions": [],
+    "program": {
+     "program_id": "prg_7dce1508a00b4cd18bb6",
+     "name": "Balanced hypertrophy, 4 days",
+     "version_id": "pgv_f1449375c06a450a851b",
+     "policy": {
+      "id": "balanced_hypertrophy",
+      "version": "balanced-v1",
+      "label": "Balanced hypertrophy",
+      "status": "default",
+      "description": "Moderate volume, controlled effort (2-3 reps in reserve, never to failure), double progression. Follows published consensus ranges (ACSM 2026; IUSCA 2021; Helms' Pyramid); not affiliated with or endorsed by their authors."
+     }
+    },
+    "next": {
+     "template_id": "tpl_31e83de82919454491ab",
+     "name": "Upper A",
+     "position": "1 of 4",
+     "last_program_workout": null,
+     "exercises": [
+      {
+       "slot_id": "slt_79ded7ea5ea047039e0b",
+       "ordinal": 1,
+       "exercise_id": "ex_bb_bench",
+       "exercise_name": "Barbell Bench Press",
+       "role": "main",
+       "sets": 3,
+       "rep_range": [
+        6,
+        10
+       ],
+       "rir_target": 2,
+       "rest_seconds": [
+        120,
+        180
+       ],
+       "note": null,
+       "start": {
+        "basis": "your_history",
+        "last_date": "2026-11-29",
+        "last_sets": [
+         {
+          "reps": 8,
+          "load": {
+           "value": 185,
+           "unit": "lb",
+           "basis": "total_external"
+          },
+          "rir": 2
+         },
+         {
+          "reps": 8,
+          "load": {
+           "value": 185,
+           "unit": "lb",
+           "basis": "total_external"
+          },
+          "rir": 2
+         },
+         {
+          "reps": 7,
+          "load": {
+           "value": 185,
+           "unit": "lb",
+           "basis": "total_external"
+          },
+          "rir": 1
+         }
+        ],
+        "message": "Last time (2026-11-29): 185 lb \u00d7 8, 185 lb \u00d7 8, 185 lb \u00d7 7. If that felt like the target effort, start there."
+       }
+      },
+      {
+       "slot_id": "slt_edc0fe7ce0424e07a4a1",
+       "ordinal": 2,
+       "exercise_id": "ex_bb_row",
+       "exercise_name": "Barbell Row",
+       "role": "main",
+       "sets": 3,
+       "rep_range": [
+        6,
+        10
+       ],
+       "rir_target": 2,
+       "rest_seconds": [
+        120,
+        180
+       ],
+       "note": null,
+       "start": {
+        "basis": "calibrate",
+        "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+       }
+      },
+      {
+       "slot_id": "slt_982414a1dacb4440a56c",
+       "ordinal": 3,
+       "exercise_id": "ex_lat_pulldown",
+       "exercise_name": "Lat Pulldown",
+       "role": "accessory",
+       "sets": 3,
+       "rep_range": [
+        8,
+        12
+       ],
+       "rir_target": 2,
+       "rest_seconds": [
+        120,
+        180
+       ],
+       "note": null,
+       "start": {
+        "basis": "calibrate",
+        "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+       }
+      },
+      {
+       "slot_id": "slt_9465fa26edf64c86a15d",
+       "ordinal": 4,
+       "exercise_id": "ex_db_lateral_raise",
+       "exercise_name": "Dumbbell Lateral Raise",
+       "role": "accessory",
+       "sets": 3,
+       "rep_range": [
+        12,
+        20
+       ],
+       "rir_target": 2,
+       "rest_seconds": [
+        60,
+        120
+       ],
+       "note": null,
+       "start": {
+        "basis": "calibrate",
+        "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+       }
+      },
+      {
+       "slot_id": "slt_12077a2b27f44ce39009",
+       "ordinal": 5,
+       "exercise_id": "ex_triceps_pushdown",
+       "exercise_name": "Triceps Pushdown",
+       "role": "accessory",
+       "sets": 2,
+       "rep_range": [
+        10,
+        15
+       ],
+       "rir_target": 2,
+       "rest_seconds": [
+        60,
+        120
+       ],
+       "note": null,
+       "start": {
+        "basis": "calibrate",
+        "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+       }
+      },
+      {
+       "slot_id": "slt_ae1b548ac18f4ba3aba4",
+       "ordinal": 6,
+       "exercise_id": "ex_bb_curl",
+       "exercise_name": "Barbell Curl",
+       "role": "accessory",
+       "sets": 2,
+       "rep_range": [
+        10,
+        15
+       ],
+       "rir_target": 2,
+       "rest_seconds": [
+        60,
+        120
+       ],
+       "note": null,
+       "start": {
+        "basis": "calibrate",
+        "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+       }
+      }
+     ],
+     "rotation_note": "Workouts run in order; a missed day just shifts the rotation and nothing doubles up. Any template can be started out of order with workout_start."
+    },
+    "knowledge": {
+     "status": "unreviewed",
+     "note": "Exercise details (muscles, cues, classifications) were drafted with AI assistance and checked by automated tests. A qualified coach has not reviewed them yet."
+    }
+   },
+   "warnings": []
+  }
+ },
+ "toolCalls": {
+  "workout_start": [
+   {
+    "envelope": {
+     "ok": true,
+     "schema_version": "1.0",
+     "request_id": "req_fixture",
+     "data": {
+      "session_id": "ses_8c05a1327577437c8bab",
+      "version": 1,
+      "status": "in_progress",
+      "local_date": "2026-11-29",
+      "timezone": "America/Los_Angeles",
+      "started_at": "2026-11-29T18:00:00.000Z",
+      "title": "Upper A",
+      "program": {
+       "program_id": "prg_7dce1508a00b4cd18bb6",
+       "program_version_id": "pgv_f1449375c06a450a851b",
+       "template_id": "tpl_31e83de82919454491ab",
+       "template_name": "Upper A"
+      },
+      "exercises": [
+       {
+        "exercise_occurrence_id": "sx_f4700d9b24d147c4ad6d",
+        "exercise_id": "ex_bb_bench",
+        "exercise_name": "Barbell Bench Press",
+        "prescribed": {
+         "slot_id": "slt_79ded7ea5ea047039e0b",
+         "role": "main",
+         "sets": 3,
+         "rep_range": [
+          6,
+          10
+         ],
+         "rir_target": 2,
+         "rest_seconds": [
+          120,
+          180
+         ],
+         "note": null
+        },
+        "start": {
+         "basis": "calibrate",
+         "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+        }
+       },
+       {
+        "exercise_occurrence_id": "sx_15e5b41cc0a04e599ebc",
+        "exercise_id": "ex_bb_row",
+        "exercise_name": "Barbell Row",
+        "prescribed": {
+         "slot_id": "slt_edc0fe7ce0424e07a4a1",
+         "role": "main",
+         "sets": 3,
+         "rep_range": [
+          6,
+          10
+         ],
+         "rir_target": 2,
+         "rest_seconds": [
+          120,
+          180
+         ],
+         "note": null
+        },
+        "start": {
+         "basis": "calibrate",
+         "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+        }
+       },
+       {
+        "exercise_occurrence_id": "sx_b580a00cf27c4ec084e3",
+        "exercise_id": "ex_lat_pulldown",
+        "exercise_name": "Lat Pulldown",
+        "prescribed": {
+         "slot_id": "slt_982414a1dacb4440a56c",
+         "role": "accessory",
+         "sets": 3,
+         "rep_range": [
+          8,
+          12
+         ],
+         "rir_target": 2,
+         "rest_seconds": [
+          120,
+          180
+         ],
+         "note": null
+        },
+        "start": {
+         "basis": "calibrate",
+         "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+        }
+       },
+       {
+        "exercise_occurrence_id": "sx_d416a373f1834a96960c",
+        "exercise_id": "ex_db_lateral_raise",
+        "exercise_name": "Dumbbell Lateral Raise",
+        "prescribed": {
+         "slot_id": "slt_9465fa26edf64c86a15d",
+         "role": "accessory",
+         "sets": 3,
+         "rep_range": [
+          12,
+          20
+         ],
+         "rir_target": 2,
+         "rest_seconds": [
+          60,
+          120
+         ],
+         "note": null
+        },
+        "start": {
+         "basis": "calibrate",
+         "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+        }
+       },
+       {
+        "exercise_occurrence_id": "sx_9c85cbc59c394217b932",
+        "exercise_id": "ex_triceps_pushdown",
+        "exercise_name": "Triceps Pushdown",
+        "prescribed": {
+         "slot_id": "slt_12077a2b27f44ce39009",
+         "role": "accessory",
+         "sets": 2,
+         "rep_range": [
+          10,
+          15
+         ],
+         "rir_target": 2,
+         "rest_seconds": [
+          60,
+          120
+         ],
+         "note": null
+        },
+        "start": {
+         "basis": "calibrate",
+         "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+        }
+       },
+       {
+        "exercise_occurrence_id": "sx_d01f11e71438497a9ebe",
+        "exercise_id": "ex_bb_curl",
+        "exercise_name": "Barbell Curl",
+        "prescribed": {
+         "slot_id": "slt_ae1b548ac18f4ba3aba4",
+         "role": "accessory",
+         "sets": 2,
+         "rep_range": [
+          10,
+          15
+         ],
+         "rir_target": 2,
+         "rest_seconds": [
+          60,
+          120
+         ],
+         "note": null
+        },
+        "start": {
+         "basis": "calibrate",
+         "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+        }
+       }
+      ]
+     },
+     "warnings": []
+    }
+   }
+  ],
+  "workout_history": [
+   {
+    "envelope": {
+     "ok": true,
+     "schema_version": "1.0",
+     "request_id": "req_fixture",
+     "data": {
+      "sessions": [
+       {
+        "id": "ses_8c05a1327577437c8bab",
+        "title": "Upper A",
+        "status": "in_progress",
+        "version": 1,
+        "local_date": "2026-11-29",
+        "timezone": "America/Los_Angeles",
+        "started_at": "2026-11-29T18:00:00.000Z",
+        "ended_at": null,
+        "program_version_id": "pgv_f1449375c06a450a851b",
+        "template_id": "tpl_31e83de82919454491ab",
+        "exercises": [
+         {
+          "exercise_occurrence_id": "sx_f4700d9b24d147c4ad6d",
+          "exercise_id": "ex_bb_bench",
+          "exercise_name": "Barbell Bench Press",
+          "ordinal": 1,
+          "sets": [],
+          "prescribed": {
+           "slot_id": "slt_79ded7ea5ea047039e0b",
+           "role": "main",
+           "sets": 3,
+           "rep_range": [
+            6,
+            10
+           ],
+           "rir_target": 2,
+           "rest_seconds": [
+            120,
+            180
+           ],
+           "note": null,
+           "progress": {
+            "work_sets_logged": 0,
+            "sets_prescribed": 3,
+            "below_rep_range": 0,
+            "above_rep_range": 0
+           }
+          },
+          "replaces_occurrence_id": null,
+          "swapped_to": null
+         },
+         {
+          "exercise_occurrence_id": "sx_15e5b41cc0a04e599ebc",
+          "exercise_id": "ex_bb_row",
+          "exercise_name": "Barbell Row",
+          "ordinal": 2,
+          "sets": [],
+          "prescribed": {
+           "slot_id": "slt_edc0fe7ce0424e07a4a1",
+           "role": "main",
+           "sets": 3,
+           "rep_range": [
+            6,
+            10
+           ],
+           "rir_target": 2,
+           "rest_seconds": [
+            120,
+            180
+           ],
+           "note": null,
+           "progress": {
+            "work_sets_logged": 0,
+            "sets_prescribed": 3,
+            "below_rep_range": 0,
+            "above_rep_range": 0
+           }
+          },
+          "replaces_occurrence_id": null,
+          "swapped_to": null
+         },
+         {
+          "exercise_occurrence_id": "sx_b580a00cf27c4ec084e3",
+          "exercise_id": "ex_lat_pulldown",
+          "exercise_name": "Lat Pulldown",
+          "ordinal": 3,
+          "sets": [],
+          "prescribed": {
+           "slot_id": "slt_982414a1dacb4440a56c",
+           "role": "accessory",
+           "sets": 3,
+           "rep_range": [
+            8,
+            12
+           ],
+           "rir_target": 2,
+           "rest_seconds": [
+            120,
+            180
+           ],
+           "note": null,
+           "progress": {
+            "work_sets_logged": 0,
+            "sets_prescribed": 3,
+            "below_rep_range": 0,
+            "above_rep_range": 0
+           }
+          },
+          "replaces_occurrence_id": null,
+          "swapped_to": null
+         },
+         {
+          "exercise_occurrence_id": "sx_d416a373f1834a96960c",
+          "exercise_id": "ex_db_lateral_raise",
+          "exercise_name": "Dumbbell Lateral Raise",
+          "ordinal": 4,
+          "sets": [],
+          "prescribed": {
+           "slot_id": "slt_9465fa26edf64c86a15d",
+           "role": "accessory",
+           "sets": 3,
+           "rep_range": [
+            12,
+            20
+           ],
+           "rir_target": 2,
+           "rest_seconds": [
+            60,
+            120
+           ],
+           "note": null,
+           "progress": {
+            "work_sets_logged": 0,
+            "sets_prescribed": 3,
+            "below_rep_range": 0,
+            "above_rep_range": 0
+           }
+          },
+          "replaces_occurrence_id": null,
+          "swapped_to": null
+         },
+         {
+          "exercise_occurrence_id": "sx_9c85cbc59c394217b932",
+          "exercise_id": "ex_triceps_pushdown",
+          "exercise_name": "Triceps Pushdown",
+          "ordinal": 5,
+          "sets": [],
+          "prescribed": {
+           "slot_id": "slt_12077a2b27f44ce39009",
+           "role": "accessory",
+           "sets": 2,
+           "rep_range": [
+            10,
+            15
+           ],
+           "rir_target": 2,
+           "rest_seconds": [
+            60,
+            120
+           ],
+           "note": null,
+           "progress": {
+            "work_sets_logged": 0,
+            "sets_prescribed": 2,
+            "below_rep_range": 0,
+            "above_rep_range": 0
+           }
+          },
+          "replaces_occurrence_id": null,
+          "swapped_to": null
+         },
+         {
+          "exercise_occurrence_id": "sx_d01f11e71438497a9ebe",
+          "exercise_id": "ex_bb_curl",
+          "exercise_name": "Barbell Curl",
+          "ordinal": 6,
+          "sets": [],
+          "prescribed": {
+           "slot_id": "slt_ae1b548ac18f4ba3aba4",
+           "role": "accessory",
+           "sets": 2,
+           "rep_range": [
+            10,
+            15
+           ],
+           "rir_target": 2,
+           "rest_seconds": [
+            60,
+            120
+           ],
+           "note": null,
+           "progress": {
+            "work_sets_logged": 0,
+            "sets_prescribed": 2,
+            "below_rep_range": 0,
+            "above_rep_range": 0
+           }
+          },
+          "replaces_occurrence_id": null,
+          "swapped_to": null
+         }
+        ]
+       }
+      ],
+      "next_cursor": null
+     },
+     "warnings": []
+    },
+    "delayMs": 1500
+   }
+  ]
+ }
+}

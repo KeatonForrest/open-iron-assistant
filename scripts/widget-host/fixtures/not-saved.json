@@ -1,0 +1,30 @@
+{
+ "toolInput": {},
+ "toolResult": {
+  "envelope": {
+   "ok": false,
+   "schema_version": "1.0",
+   "request_id": "req_1d12e763a0a149b2baba",
+   "error": {
+    "code": "VERSION_CONFLICT",
+    "message": "This workout was updated in the meantime, so nothing was saved.",
+    "retryable": false,
+    "details": {
+     "current_version": 3,
+     "next_action": "REFETCH_AND_RECONCILE"
+    }
+   },
+   "warnings": []
+  }
+ },
+ "hostContext": {
+  "toolInfo": {
+   "tool": {
+    "name": "workout_log_sets",
+    "inputSchema": {
+     "type": "object"
+    }
+   }
+  }
+ }
+}

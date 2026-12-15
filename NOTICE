@@ -1,0 +1,11 @@
+Lifters Ledger
+Copyright 2026 Keaton Forrest
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+docs/architecture.md reproduces, in adapted form, engineering principles from pstack by
+Lauren Tan (https://github.com/cursor/plugins/tree/main/pstack), used under the MIT License;
+the notice is reproduced in docs/architecture.md.
+
+"Lifters Ledger" and "Knurling" are trademarks and are not licensed under the Apache License;
+see the "License and trademarks" section of README.md.

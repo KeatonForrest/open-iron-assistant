@@ -1,0 +1,20 @@
+name: Feature idea
+description: Something you'd like Lifters Ledger to do.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are read and answered on a best-effort basis. Outside pull requests aren't
+        accepted (see CONTRIBUTING.md), so describe the problem rather than a patch.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you were trying to do, in the gym or in the conversation, and what got in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help

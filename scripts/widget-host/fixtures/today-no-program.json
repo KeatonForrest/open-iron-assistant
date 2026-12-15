@@ -1,0 +1,16 @@
+{
+ "toolInput": {},
+ "toolResult": {
+  "envelope": {
+   "ok": true,
+   "schema_version": "1.0",
+   "request_id": "req_fixture",
+   "data": {
+    "open_sessions": [],
+    "program": null,
+    "next": null
+   },
+   "warnings": []
+  }
+ }
+}

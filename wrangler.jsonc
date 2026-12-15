@@ -1,0 +1,55 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // One Worker serves the OAuth endpoints, the MCP endpoint (/mcp) and the cards. This file is
+  // all a self-hosted copy needs: `pnpm dev` runs it locally, `pnpm run deploy` puts it on your own
+  // Cloudflare account. See docs/self-hosting.md. D-NN tags in comments refer to the maintainers'
+  // decision log; docs/architecture.md explains the ones a reader needs.
+  // Your Worker's name, and the first part of its workers.dev address. Deliberately not the name of
+  // the maintainers' own Workers.
+  "name": "lifters-ledger",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  // CIMD fetches client metadata documents from client-chosen URLs; this flag stops those
+  // fetches from reaching private addresses (workers-oauth-provider requirement, D-02).
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  // MCP Apps widgets: widgets/ is built into src/mcp/widgets.generated.ts before dev and deploy.
+  "build": { "command": "node scripts/build-widgets.mjs", "watch_dir": "widgets" },
+  // No per-version preview addresses: each would serve one saved version for good, outside the
+  // one-origin check (D-21, D-43). The workers.dev address stays on, so a first deploy has an
+  // address; turn it off once you serve the Worker on your own domain.
+  "preview_urls": false,
+  "vars": {
+    // Canonical origin: the OAuth issuer, and the MCP resource is ${PUBLIC_ORIGIN}/mcp. Every
+    // request to any other origin is refused, so set this to the address the Worker is served at
+    // before you deploy, e.g. "https://lifters-ledger.<your-subdomain>.workers.dev".
+    "PUBLIC_ORIGIN": "http://localhost:8787"
+  },
+  // GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET come from your Google Cloud OAuth client.
+  // ALLOWED_EMAILS is the comma-separated invite list (D-05), checked on every request.
+  // ALLOWLIST_KEY is a random HMAC key: accounts store only HMAC(email), never the email (D-17).
+  // Locally they live in .dev.vars (copy .dev.vars.example); deployed, set them with
+  // `wrangler secret put`. A missing one fails the deploy.
+  "secrets": { "required": ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "ALLOWED_EMAILS", "ALLOWLIST_KEY"] },
+  // Daily maintenance: purge accounts past their 7-day deletion window, drop expired previews (D-17).
+  "triggers": { "crons": ["17 4 * * *"] },
+  // Abuse limits (D-17): sign-in pages per client IP, client registration per IP, MCP calls per user.
+  // REGISTER_TOTAL_LIMITER counts registrations from all callers together.
+  // A namespace_id is a number you choose, unique among the rate limiters in your account.
+  "ratelimits": [
+    { "name": "AUTH_LIMITER", "namespace_id": "1101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "REGISTER_LIMITER", "namespace_id": "1102", "simple": { "limit": 10, "period": 60 } },
+    { "name": "REGISTER_TOTAL_LIMITER", "namespace_id": "1104", "simple": { "limit": 30, "period": 60 } },
+    { "name": "USER_LIMITER", "namespace_id": "1103", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // Locally, `wrangler dev` and the tests keep the KV namespace and the D1 database on disk. For a
+  // deploy, create them in your account and put their IDs here (docs/self-hosting.md).
+  "kv_namespaces": [
+    // OAuth grants, tokens (stored as hashes) and client registrations.
+    { "binding": "OAUTH_KV" }
+  ],
+  "d1_databases": [
+    // Every lifter's record. Schema: migrations/.
+    { "binding": "DB", "database_name": "ledger-db" }
+  ]
+}

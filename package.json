@@ -1,0 +1,36 @@
+{
+  "name": "lifters-ledger",
+  "version": "0.1.0",
+  "description": "Lifters Ledger: a strength-training record that lifters use through their AI assistant, served as a remote MCP server on Cloudflare Workers.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 127.0.0.1 --port ${PORT:-8787}",
+    "db:migrate:local": "wrangler d1 migrations apply ledger-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply ledger-db --remote",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:widgets": "node scripts/build-widgets.mjs",
+    "typecheck": "node scripts/build-widgets.mjs && wrangler types --strict-vars=false && tsc && tsc -p widgets",
+    "check": "pnpm typecheck && pnpm breakage --finds && pnpm test",
+    "breakage": "node scripts/breakage-checks.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.2",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.169.0"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.4.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "zod": "4.6.7"
+  }
+}

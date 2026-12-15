@@ -1,0 +1,72 @@
+{
+  "toolInput": {},
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_6f9a1ede51bc40c9a392",
+      "data": {
+        "session_id": "ses_eb9ab4ac814245549891",
+        "version": 9,
+        "status": "completed",
+        "ended_at": "2026-12-08T17:12:00.000Z",
+        "set_count": 16,
+        "summary": {
+          "title": "Upper A",
+          "exercises": [
+            {
+              "exercise_name": "Barbell Bench Press",
+              "work_sets_logged": 3,
+              "sets_prescribed": 3
+            },
+            {
+              "exercise_name": "Barbell Row",
+              "work_sets_logged": 3,
+              "sets_prescribed": 3
+            },
+            {
+              "exercise_name": "Lat Pulldown",
+              "work_sets_logged": 3,
+              "sets_prescribed": 3
+            },
+            {
+              "exercise_name": "Dumbbell Lateral Raise",
+              "work_sets_logged": 3,
+              "sets_prescribed": 3
+            },
+            {
+              "exercise_name": "Triceps Pushdown",
+              "work_sets_logged": 2,
+              "sets_prescribed": 2
+            },
+            {
+              "exercise_name": "Barbell Curl",
+              "work_sets_logged": 2,
+              "sets_prescribed": 2
+            }
+          ],
+          "against_program": {
+            "work_sets_logged": 16,
+            "work_sets_prescribed": 16,
+            "exercises_short": 0
+          }
+        },
+        "next_workout": {
+          "name": "Lower A",
+          "position": "2 of 4"
+        }
+      },
+      "warnings": []
+    }
+  },
+  "hostContext": {
+    "toolInfo": {
+      "tool": {
+        "name": "workout_complete",
+        "inputSchema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

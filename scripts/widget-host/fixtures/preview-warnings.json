@@ -1,0 +1,349 @@
+{
+  "toolInput": {
+    "operation_id": "op_4_54d7e41c",
+    "generate": {
+      "days_per_week": 4,
+      "session_minutes": 30,
+      "equipment": [
+        "dumbbells_and_bench"
+      ],
+      "priorities": [
+        "legs"
+      ]
+    }
+  },
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_284ec55bafa74544a0c5",
+      "data": {
+        "preview_id": "prv_517c9890bdde4780b02a",
+        "expires_at": "2026-11-29T19:00:00.000Z",
+        "confirmation_token": "09e24478-d515-4b00-9c49-918f74cdf2bf92545f57b5b24f1c9162d92046035d0e",
+        "expected_active_version_id": null,
+        "edits_version_id": null,
+        "variation": 0,
+        "program": {
+          "name": "Balanced hypertrophy, 4 days",
+          "days_per_week": 4,
+          "policy": {
+            "id": "balanced_hypertrophy",
+            "version": "balanced-v1",
+            "label": "Balanced hypertrophy",
+            "status": "default",
+            "description": "Moderate volume, controlled effort (2-3 reps in reserve, never to failure), double progression. Follows published consensus ranges (ACSM 2026; IUSCA 2021; Helms' Pyramid); not affiliated with or endorsed by their authors."
+          },
+          "templates": [
+            {
+              "name": "Upper A",
+              "estimated_minutes": 29,
+              "exercises": [
+                {
+                  "exercise_id": "ex_db_bench",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Dumbbell Bench Press",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_db_chest_supported_row",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Chest-Supported Dumbbell Row",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_db_lateral_raise",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    12,
+                    20
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Dumbbell Lateral Raise",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Lower A",
+              "estimated_minutes": 33,
+              "exercises": [
+                {
+                  "exercise_id": "ex_goblet_squat",
+                  "role": "main",
+                  "sets": 3,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Goblet Squat",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_single_leg_rdl",
+                  "role": "accessory",
+                  "sets": 3,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Single-Leg Romanian Deadlift",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_nordic_curl",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    10,
+                    15
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Nordic Hamstring Curl",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Upper B",
+              "estimated_minutes": 27,
+              "exercises": [
+                {
+                  "exercise_id": "ex_db_incline_press",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Incline Dumbbell Press",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_db_row",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "One-Arm Dumbbell Row",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_db_lateral_raise",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    12,
+                    20
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Dumbbell Lateral Raise",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Lower B",
+              "estimated_minutes": 33,
+              "exercises": [
+                {
+                  "exercise_id": "ex_goblet_squat",
+                  "role": "main",
+                  "sets": 3,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Goblet Squat",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_db_rdl",
+                  "role": "accessory",
+                  "sets": 3,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Dumbbell Romanian Deadlift",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_nordic_curl",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    10,
+                    15
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Nordic Hamstring Curl",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "weekly_direct_sets": {
+          "chest": 4,
+          "upper_back": 4,
+          "lats": 4,
+          "side_delts": 4,
+          "quads": 6,
+          "glutes": 12,
+          "hamstrings": 10
+        },
+        "assumptions": [
+          "No goal given: using Balanced hypertrophy.",
+          "Experience unknown: started conservative (one set fewer, 3 reps in reserve).",
+          "No weights are prescribed: each exercise starts from your own recent sets, or a calibration if you have none.",
+          "Workouts run in order. A missed day just shifts the rotation; nothing doubles up."
+        ],
+        "warnings": [
+          "Left out, because nothing fits your equipment and exclusions: vertical pull for lats in Upper A and Upper B (one way to add it: pull-up bar); leg extension for quads in Lower A (one way to add it: leg extension machine); calf raise for calves (gastrocnemius) in Lower A (one way to add it: plyo box or step); calf raise for calves (soleus) in Lower B (one way to add it: plyo box or step).",
+          "Upper A: left out Dumbbell Curl to fit about 30 minutes.",
+          "Upper A: left out Dumbbell Overhead Triceps Extension to fit about 30 minutes.",
+          "Lower A runs about 33 minutes, over your 30; shorten rests or ask for fewer exercises.",
+          "Upper B: left out Bench Dip to fit about 30 minutes.",
+          "Upper B: left out Incline Dumbbell Curl to fit about 30 minutes.",
+          "Upper B: left out Chest-Supported Dumbbell Rear Delt Fly to fit about 30 minutes.",
+          "Lower B: left out Crunch to fit about 30 minutes.",
+          "Lower B runs about 33 minutes, over your 30; shorten rests or ask for fewer exercises."
+        ],
+        "knowledge": {
+          "status": "unreviewed",
+          "note": "Exercise details (muscles, cues, classifications) were drafted with AI assistance and checked by automated tests. A qualified coach has not reviewed them yet."
+        },
+        "next_step": "Show the user this plan and its assumptions. Only after they agree, call program_activate with preview_id, confirmation_token and expected_active_version_id."
+      },
+      "warnings": []
+    }
+  },
+  "hostContext": {
+    "toolInfo": {
+      "tool": {
+        "name": "program_preview",
+        "inputSchema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

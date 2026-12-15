@@ -1,0 +1,42 @@
+name: Bug report
+description: Something Lifters Ledger did wrong or failed to do.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please use made-up examples: no personal data, tokens or someone
+        else's training log. Security problems go through SECURITY.md, not here.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - The hosted instance
+        - My own self-hosted copy
+        - Running the tests or local development
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you said or did, which tool was called if you know, and what came back.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: For a self-hosted copy, the release or commit you deployed.
+  - type: input
+    id: client
+    attributes:
+      label: Assistant and app
+      description: For example "Claude, iOS app" or "Claude Code 2.x".

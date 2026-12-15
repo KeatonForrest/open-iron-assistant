@@ -1,0 +1,22 @@
+# Local secrets for `pnpm dev`. Copy this file to .dev.vars (never commit .dev.vars) and fill in
+# your own values. Deployed, the four secrets below are set with `wrangler secret put` (or a
+# --secrets-file) and PUBLIC_ORIGIN lives in wrangler.jsonc: never upload it as a secret.
+# The tests do not read this file: vitest.config.ts gives them fixed test values.
+
+# The address you open locally. It overrides PUBLIC_ORIGIN in wrangler.jsonc, which you set to
+# your deployed address. Every request to any other origin is refused with 421.
+PUBLIC_ORIGIN=http://localhost:8787
+
+# From your Google Cloud OAuth client (type "Web application"). Its authorized redirect URI must
+# be ${PUBLIC_ORIGIN}/callback, e.g. http://localhost:8787/callback for local use.
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-client-secret
+
+# The invite list: the Google account emails allowed to sign in, comma-separated. Anyone else is
+# refused, on every request.
+ALLOWED_EMAILS=you@example.com
+
+# A random key for HMAC(email); accounts store only that, never the email. Generate one with:
+#   node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
+# If you change it later, every connected lifter is refused until they sign in again.
+ALLOWLIST_KEY=replace-with-a-random-key

@@ -1,0 +1,652 @@
+{
+  "toolInput": {},
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_25ca8f19773147b49f2f",
+      "data": {
+        "original": {
+          "id": "ex_bb_row",
+          "name": "Barbell Row",
+          "implement": "barbell",
+          "pattern": "horizontal_pull",
+          "primary": [
+            "upper_back",
+            "lats"
+          ],
+          "default_load_basis": "total_external"
+        },
+        "goal_used": "hypertrophy",
+        "equipment_source": "profile",
+        "policy_version": "substitution-v1",
+        "alternatives": [
+          {
+            "exercise": {
+              "id": "ex_cable_row",
+              "name": "Seated Cable Row",
+              "implement": "cable",
+              "pattern": "horizontal_pull",
+              "primary": [
+                "upper_back",
+                "lats"
+              ],
+              "default_load_basis": "machine_display"
+            },
+            "score": 94,
+            "band": "direct",
+            "reasons": [
+              "Trains upper back, lats as a main target",
+              "Same movement (horizontal pull)",
+              "Uses equipment you have"
+            ],
+            "tradeoffs": [],
+            "history": null,
+            "load_guidance": "No history yet: ramp up with warm-ups and pick a working weight that fits the target reps and effort. Barbell Row's weights don't carry over."
+          },
+          {
+            "exercise": {
+              "id": "ex_chest_supported_row",
+              "name": "Chest-Supported Machine Row",
+              "implement": "plate_loaded_machine",
+              "pattern": "horizontal_pull",
+              "primary": [
+                "upper_back",
+                "lats"
+              ],
+              "default_load_basis": "machine_display"
+            },
+            "score": 94,
+            "band": "direct",
+            "reasons": [
+              "Trains upper back, lats as a main target",
+              "Same movement (horizontal pull)",
+              "Uses equipment you have"
+            ],
+            "tradeoffs": [
+              "Fixed path: less balance demand"
+            ],
+            "history": null,
+            "load_guidance": "No history yet: ramp up with warm-ups and pick a working weight that fits the target reps and effort. Barbell Row's weights don't carry over."
+          },
+          {
+            "exercise": {
+              "id": "ex_chest_supported_t_bar_row",
+              "name": "Chest-Supported T-Bar Row",
+              "implement": "plate_loaded_machine",
+              "pattern": "horizontal_pull",
+              "primary": [
+                "upper_back",
+                "lats"
+              ],
+              "default_load_basis": "per_side"
+            },
+            "score": 94,
+            "band": "direct",
+            "reasons": [
+              "Trains upper back, lats as a main target",
+              "Same movement (horizontal pull)",
+              "Uses equipment you have"
+            ],
+            "tradeoffs": [
+              "Fixed path: less balance demand"
+            ],
+            "history": null,
+            "load_guidance": "No history yet: ramp up with warm-ups and pick a working weight that fits the target reps and effort. Barbell Row's weights don't carry over."
+          },
+          {
+            "exercise": {
+              "id": "ex_db_chest_supported_row",
+              "name": "Chest-Supported Dumbbell Row",
+              "implement": "dumbbell",
+              "pattern": "horizontal_pull",
+              "primary": [
+                "upper_back",
+                "lats"
+              ],
+              "default_load_basis": "per_hand"
+            },
+            "score": 94,
+            "band": "direct",
+            "reasons": [
+              "Trains upper back, lats as a main target",
+              "Same movement (horizontal pull)",
+              "Uses equipment you have"
+            ],
+            "tradeoffs": [
+              "Fixed path: less balance demand"
+            ],
+            "history": null,
+            "load_guidance": "No history yet: ramp up with warm-ups and pick a working weight that fits the target reps and effort. Barbell Row's weights don't carry over."
+          }
+        ],
+        "notices": [
+          {
+            "code": "LOAD_NOT_TRANSFERRED",
+            "message": "Loads never carry over between exercises or machines; each alternative starts from its own history or a calibration.",
+            "evidence": [
+              "EV-HAUGEN-2023"
+            ]
+          }
+        ],
+        "swap_target": {
+          "session_id": "ses_bcbf123de3594d4f892a",
+          "exercise_occurrence_id": "sx_0b4c751774944a069b81"
+        },
+        "knowledge": {
+          "status": "unreviewed",
+          "note": "Exercise details (muscles, cues, classifications) were drafted with AI assistance and checked by automated tests. A qualified coach has not reviewed them yet."
+        }
+      },
+      "warnings": []
+    }
+  },
+  "toolCalls": {
+    "workout_history": [
+      {
+        "envelope": {
+          "ok": true,
+          "schema_version": "1.0",
+          "request_id": "req_7912ccf4ccc64933a9e3",
+          "data": {
+            "sessions": [
+              {
+                "id": "ses_bcbf123de3594d4f892a",
+                "title": "Upper A",
+                "status": "in_progress",
+                "version": 1,
+                "local_date": "2026-12-07",
+                "timezone": "America/Los_Angeles",
+                "started_at": "2026-12-07T17:04:00.000Z",
+                "ended_at": null,
+                "program_version_id": "pgv_9e7166791b804493a37d",
+                "template_id": "tpl_10fd0e8e57c94147bc22",
+                "exercises": [
+                  {
+                    "exercise_occurrence_id": "sx_224fdb1539c44952a0d9",
+                    "exercise_id": "ex_bb_bench",
+                    "exercise_name": "Barbell Bench Press",
+                    "ordinal": 1,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_74d5f921e91c4e8aba57",
+                      "role": "main",
+                      "sets": 3,
+                      "rep_range": [
+                        6,
+                        10
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        120,
+                        180
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_0b4c751774944a069b81",
+                    "exercise_id": "ex_bb_row",
+                    "exercise_name": "Barbell Row",
+                    "ordinal": 2,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_68b5c3f61d164a6d87ea",
+                      "role": "main",
+                      "sets": 3,
+                      "rep_range": [
+                        6,
+                        10
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        120,
+                        180
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_9bfcec0f1adb413bb8ac",
+                    "exercise_id": "ex_lat_pulldown",
+                    "exercise_name": "Lat Pulldown",
+                    "ordinal": 3,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_dfe97c491ff34cf7ae72",
+                      "role": "accessory",
+                      "sets": 3,
+                      "rep_range": [
+                        8,
+                        12
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        120,
+                        180
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_dde107315f054f58a110",
+                    "exercise_id": "ex_db_lateral_raise",
+                    "exercise_name": "Dumbbell Lateral Raise",
+                    "ordinal": 4,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_99f02557142842a6aac2",
+                      "role": "accessory",
+                      "sets": 3,
+                      "rep_range": [
+                        12,
+                        20
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        60,
+                        120
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_b9a8441972fb4b378f8e",
+                    "exercise_id": "ex_triceps_pushdown",
+                    "exercise_name": "Triceps Pushdown",
+                    "ordinal": 5,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_12a4004565cc45d8897a",
+                      "role": "accessory",
+                      "sets": 2,
+                      "rep_range": [
+                        10,
+                        15
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        60,
+                        120
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 2,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_430a2298e7b142b4bd2d",
+                    "exercise_id": "ex_bb_curl",
+                    "exercise_name": "Barbell Curl",
+                    "ordinal": 6,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_5d9725de53bf4eb3ac77",
+                      "role": "accessory",
+                      "sets": 2,
+                      "rep_range": [
+                        10,
+                        15
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        60,
+                        120
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 2,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  }
+                ]
+              }
+            ],
+            "next_cursor": null
+          },
+          "warnings": []
+        }
+      },
+      {
+        "envelope": {
+          "ok": true,
+          "schema_version": "1.0",
+          "request_id": "req_a0612662773a4e22bb4e",
+          "data": {
+            "sessions": [
+              {
+                "id": "ses_bcbf123de3594d4f892a",
+                "title": "Upper A",
+                "status": "in_progress",
+                "version": 2,
+                "local_date": "2026-12-07",
+                "timezone": "America/Los_Angeles",
+                "started_at": "2026-12-07T17:04:00.000Z",
+                "ended_at": null,
+                "program_version_id": "pgv_9e7166791b804493a37d",
+                "template_id": "tpl_10fd0e8e57c94147bc22",
+                "exercises": [
+                  {
+                    "exercise_occurrence_id": "sx_224fdb1539c44952a0d9",
+                    "exercise_id": "ex_bb_bench",
+                    "exercise_name": "Barbell Bench Press",
+                    "ordinal": 1,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_74d5f921e91c4e8aba57",
+                      "role": "main",
+                      "sets": 3,
+                      "rep_range": [
+                        6,
+                        10
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        120,
+                        180
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_0b4c751774944a069b81",
+                    "exercise_id": "ex_bb_row",
+                    "exercise_name": "Barbell Row",
+                    "ordinal": 2,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_68b5c3f61d164a6d87ea",
+                      "role": "main",
+                      "sets": 3,
+                      "rep_range": [
+                        6,
+                        10
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        120,
+                        180
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": "sx_3ffbcc7e659e4b60853d"
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_9bfcec0f1adb413bb8ac",
+                    "exercise_id": "ex_lat_pulldown",
+                    "exercise_name": "Lat Pulldown",
+                    "ordinal": 3,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_dfe97c491ff34cf7ae72",
+                      "role": "accessory",
+                      "sets": 3,
+                      "rep_range": [
+                        8,
+                        12
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        120,
+                        180
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_dde107315f054f58a110",
+                    "exercise_id": "ex_db_lateral_raise",
+                    "exercise_name": "Dumbbell Lateral Raise",
+                    "ordinal": 4,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_99f02557142842a6aac2",
+                      "role": "accessory",
+                      "sets": 3,
+                      "rep_range": [
+                        12,
+                        20
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        60,
+                        120
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_b9a8441972fb4b378f8e",
+                    "exercise_id": "ex_triceps_pushdown",
+                    "exercise_name": "Triceps Pushdown",
+                    "ordinal": 5,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_12a4004565cc45d8897a",
+                      "role": "accessory",
+                      "sets": 2,
+                      "rep_range": [
+                        10,
+                        15
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        60,
+                        120
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 2,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_430a2298e7b142b4bd2d",
+                    "exercise_id": "ex_bb_curl",
+                    "exercise_name": "Barbell Curl",
+                    "ordinal": 6,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_5d9725de53bf4eb3ac77",
+                      "role": "accessory",
+                      "sets": 2,
+                      "rep_range": [
+                        10,
+                        15
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        60,
+                        120
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 2,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": null,
+                    "swapped_to": null
+                  },
+                  {
+                    "exercise_occurrence_id": "sx_3ffbcc7e659e4b60853d",
+                    "exercise_id": "ex_chest_supported_row",
+                    "exercise_name": "Chest-Supported Machine Row",
+                    "ordinal": 7,
+                    "sets": [],
+                    "prescribed": {
+                      "slot_id": "slt_68b5c3f61d164a6d87ea",
+                      "role": "main",
+                      "sets": 3,
+                      "rep_range": [
+                        6,
+                        10
+                      ],
+                      "rir_target": 2,
+                      "rest_seconds": [
+                        120,
+                        180
+                      ],
+                      "note": null,
+                      "progress": {
+                        "work_sets_logged": 0,
+                        "sets_prescribed": 3,
+                        "below_rep_range": 0,
+                        "above_rep_range": 0
+                      }
+                    },
+                    "replaces_occurrence_id": "sx_0b4c751774944a069b81",
+                    "swapped_to": null
+                  }
+                ]
+              }
+            ],
+            "next_cursor": null
+          },
+          "warnings": []
+        }
+      }
+    ],
+    "workout_swap_exercise": [
+      {
+        "envelope": {
+          "ok": true,
+          "schema_version": "1.0",
+          "request_id": "req_dc1ba8cc0bd2433a8068",
+          "data": {
+            "session_id": "ses_bcbf123de3594d4f892a",
+            "version": 2,
+            "replaced": {
+              "exercise_occurrence_id": "sx_0b4c751774944a069b81",
+              "exercise_name": "Barbell Row",
+              "sets_logged": 0
+            },
+            "replacement": {
+              "exercise_occurrence_id": "sx_3ffbcc7e659e4b60853d",
+              "exercise_id": "ex_chest_supported_row",
+              "exercise_name": "Chest-Supported Machine Row",
+              "prescribed": {
+                "slot_id": "slt_68b5c3f61d164a6d87ea",
+                "role": "main",
+                "sets": 3,
+                "rep_range": [
+                  6,
+                  10
+                ],
+                "rir_target": 2,
+                "rest_seconds": [
+                  120,
+                  180
+                ],
+                "note": null,
+                "progress": {
+                  "work_sets_logged": 0,
+                  "sets_prescribed": 3,
+                  "below_rep_range": 0,
+                  "above_rep_range": 0
+                }
+              },
+              "start": {
+                "basis": "calibrate",
+                "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 2 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+              }
+            },
+            "note": "Nothing carries over from Barbell Row's weights."
+          },
+          "warnings": []
+        }
+      }
+    ]
+  },
+  "hostContext": {
+    "toolInfo": {
+      "tool": {
+        "name": "exercise_substitute",
+        "inputSchema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

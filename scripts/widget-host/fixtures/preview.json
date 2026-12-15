@@ -1,0 +1,661 @@
+{
+  "toolInput": {
+    "operation_id": "op_3_5a02d5f0",
+    "generate": {
+      "days_per_week": 3,
+      "equipment": [
+        "full_commercial_gym"
+      ]
+    }
+  },
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_91f4ef81c2b84c8ead2e",
+      "data": {
+        "preview_id": "prv_5dc886f8beab46e8a55b",
+        "expires_at": "2026-11-29T19:00:00.000Z",
+        "confirmation_token": "34cdfa62-7c2b-4a08-8c91-58ee18ad6ee206be46b878974df686ae72df2806f30a",
+        "expected_active_version_id": null,
+        "edits_version_id": null,
+        "variation": 0,
+        "program": {
+          "name": "Balanced hypertrophy, 3 days",
+          "days_per_week": 3,
+          "policy": {
+            "id": "balanced_hypertrophy",
+            "version": "balanced-v1",
+            "label": "Balanced hypertrophy",
+            "status": "default",
+            "description": "Moderate volume, controlled effort (2-3 reps in reserve, never to failure), double progression. Follows published consensus ranges (ACSM 2026; IUSCA 2021; Helms' Pyramid); not affiliated with or endorsed by their authors."
+          },
+          "templates": [
+            {
+              "name": "Full Body A",
+              "estimated_minutes": 50,
+              "exercises": [
+                {
+                  "exercise_id": "ex_leg_press",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "45-Degree Leg Press",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_bb_bench",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Barbell Bench Press",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_cable_row",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Seated Cable Row",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_cable_pull_through",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Cable Pull-Through",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_db_lateral_raise",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    12,
+                    20
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Dumbbell Lateral Raise",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_bb_curl",
+                  "role": "accessory",
+                  "sets": 1,
+                  "rep_range": [
+                    10,
+                    15
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Barbell Curl",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_standing_calf_raise",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    12,
+                    20
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Standing Calf Raise",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Full Body B",
+              "estimated_minutes": 48,
+              "exercises": [
+                {
+                  "exercise_id": "ex_rdl",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Romanian Deadlift",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_lat_pulldown",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Lat Pulldown",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_machine_incline_chest_press",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Incline Machine Chest Press",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_bulgarian_split_squat",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Bulgarian Split Squat",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_lying_leg_curl",
+                  "role": "accessory",
+                  "sets": 1,
+                  "rep_range": [
+                    10,
+                    15
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Lying Leg Curl",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_triceps_pushdown",
+                  "role": "accessory",
+                  "sets": 1,
+                  "rep_range": [
+                    10,
+                    15
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Triceps Pushdown",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_face_pull",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    12,
+                    20
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Face Pull",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Full Body C",
+              "estimated_minutes": 50,
+              "exercises": [
+                {
+                  "exercise_id": "ex_goblet_squat",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Goblet Squat",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_bb_row",
+                  "role": "main",
+                  "sets": 2,
+                  "rep_range": [
+                    6,
+                    10
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Barbell Row",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 10 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_db_shoulder_press",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Seated Dumbbell Shoulder Press",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_bb_glute_bridge",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    8,
+                    12
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    120,
+                    180
+                  ],
+                  "note": null,
+                  "exercise_name": "Barbell Glute Bridge",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 12 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_leg_extension",
+                  "role": "accessory",
+                  "sets": 1,
+                  "rep_range": [
+                    10,
+                    15
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Leg Extension",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 15 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_cable_lateral_raise",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    12,
+                    20
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Cable Lateral Raise",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                },
+                {
+                  "exercise_id": "ex_cable_crunch",
+                  "role": "accessory",
+                  "sets": 2,
+                  "rep_range": [
+                    12,
+                    20
+                  ],
+                  "rir_target": 3,
+                  "rest_seconds": [
+                    60,
+                    120
+                  ],
+                  "note": null,
+                  "exercise_name": "Cable Crunch",
+                  "start": {
+                    "basis": "calibrate",
+                    "message": "No history on this lift: ramp up with warm-ups and pick a weight you could lift for about 20 reps with 3 left in reserve. Lifters Ledger uses what you log as next time's starting point."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "weekly_direct_sets": {
+          "quads": 7,
+          "glutes": 12,
+          "chest": 4,
+          "upper_back": 4,
+          "lats": 6,
+          "hamstrings": 5,
+          "side_delts": 4,
+          "biceps": 1,
+          "calves_gastrocnemius": 2,
+          "calves_soleus": 2,
+          "triceps": 1,
+          "rear_delts": 2,
+          "front_delts": 2,
+          "abs": 2
+        },
+        "assumptions": [
+          "No goal given: using Balanced hypertrophy.",
+          "Experience unknown: started conservative (one set fewer, 3 reps in reserve).",
+          "Session length not given: planned for about 60 minutes.",
+          "No weights are prescribed: each exercise starts from your own recent sets, or a calibration if you have none.",
+          "Workouts run in order. A missed day just shifts the rotation; nothing doubles up."
+        ],
+        "warnings": [],
+        "knowledge": {
+          "status": "unreviewed",
+          "note": "Exercise details (muscles, cues, classifications) were drafted with AI assistance and checked by automated tests. A qualified coach has not reviewed them yet."
+        },
+        "next_step": "Show the user this plan and its assumptions. Only after they agree, call program_activate with preview_id, confirmation_token and expected_active_version_id."
+      },
+      "warnings": []
+    }
+  },
+  "hostContext": {
+    "toolInfo": {
+      "tool": {
+        "name": "program_preview",
+        "inputSchema": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "toolCalls": {
+    "program_activate": [
+      {
+        "envelope": {
+          "ok": true,
+          "schema_version": "1.0",
+          "request_id": "req_67eed5fcc190486a92dc",
+          "data": {
+            "program_id": "prg_9567c70dd66249cdbcac",
+            "program_version_id": "pgv_3f50ab67b0b44b15877e",
+            "revision": 1,
+            "name": "Balanced hypertrophy, 3 days",
+            "previous_version_id": null,
+            "templates": [
+              {
+                "template_id": "tpl_13c7c5fb44674254adf5",
+                "name": "Full Body A",
+                "slots": [
+                  {
+                    "slot_id": "slt_c26be7a58e1e45c9b627",
+                    "exercise_id": "ex_leg_press",
+                    "exercise_name": "45-Degree Leg Press"
+                  },
+                  {
+                    "slot_id": "slt_03c95bca1b924b1fb09f",
+                    "exercise_id": "ex_bb_bench",
+                    "exercise_name": "Barbell Bench Press"
+                  },
+                  {
+                    "slot_id": "slt_ae80835b7f904c6890a9",
+                    "exercise_id": "ex_cable_row",
+                    "exercise_name": "Seated Cable Row"
+                  },
+                  {
+                    "slot_id": "slt_7b3581fc67904cb7a4a4",
+                    "exercise_id": "ex_cable_pull_through",
+                    "exercise_name": "Cable Pull-Through"
+                  },
+                  {
+                    "slot_id": "slt_0f64da9a4f9c4dc1ab27",
+                    "exercise_id": "ex_db_lateral_raise",
+                    "exercise_name": "Dumbbell Lateral Raise"
+                  },
+                  {
+                    "slot_id": "slt_4edcacdfcbf44c3fabb8",
+                    "exercise_id": "ex_bb_curl",
+                    "exercise_name": "Barbell Curl"
+                  },
+                  {
+                    "slot_id": "slt_410cf5e7695e4162b203",
+                    "exercise_id": "ex_standing_calf_raise",
+                    "exercise_name": "Standing Calf Raise"
+                  }
+                ]
+              },
+              {
+                "template_id": "tpl_b62e390aade34f9a91ee",
+                "name": "Full Body B",
+                "slots": [
+                  {
+                    "slot_id": "slt_c6325f14a6bf4c04b9f9",
+                    "exercise_id": "ex_rdl",
+                    "exercise_name": "Romanian Deadlift"
+                  },
+                  {
+                    "slot_id": "slt_54b5e78fabb345a48195",
+                    "exercise_id": "ex_lat_pulldown",
+                    "exercise_name": "Lat Pulldown"
+                  },
+                  {
+                    "slot_id": "slt_dde4b39ce36e418d8875",
+                    "exercise_id": "ex_machine_incline_chest_press",
+                    "exercise_name": "Incline Machine Chest Press"
+                  },
+                  {
+                    "slot_id": "slt_0cfa07fce342481db0b7",
+                    "exercise_id": "ex_bulgarian_split_squat",
+                    "exercise_name": "Bulgarian Split Squat"
+                  },
+                  {
+                    "slot_id": "slt_42d58dd0dd1b44539cf9",
+                    "exercise_id": "ex_lying_leg_curl",
+                    "exercise_name": "Lying Leg Curl"
+                  },
+                  {
+                    "slot_id": "slt_0b29b4b0c8a044f8b06c",
+                    "exercise_id": "ex_triceps_pushdown",
+                    "exercise_name": "Triceps Pushdown"
+                  },
+                  {
+                    "slot_id": "slt_a01c6a447a494ded972c",
+                    "exercise_id": "ex_face_pull",
+                    "exercise_name": "Face Pull"
+                  }
+                ]
+              },
+              {
+                "template_id": "tpl_7ad2c56650af4631971e",
+                "name": "Full Body C",
+                "slots": [
+                  {
+                    "slot_id": "slt_b44a7b1a4b974dbb9c70",
+                    "exercise_id": "ex_goblet_squat",
+                    "exercise_name": "Goblet Squat"
+                  },
+                  {
+                    "slot_id": "slt_1293c833aa154873b0c3",
+                    "exercise_id": "ex_bb_row",
+                    "exercise_name": "Barbell Row"
+                  },
+                  {
+                    "slot_id": "slt_ed0bf8ae13da4531aaa7",
+                    "exercise_id": "ex_db_shoulder_press",
+                    "exercise_name": "Seated Dumbbell Shoulder Press"
+                  },
+                  {
+                    "slot_id": "slt_94076b5e4a61455da872",
+                    "exercise_id": "ex_bb_glute_bridge",
+                    "exercise_name": "Barbell Glute Bridge"
+                  },
+                  {
+                    "slot_id": "slt_9efaa7c9ee544be8838c",
+                    "exercise_id": "ex_leg_extension",
+                    "exercise_name": "Leg Extension"
+                  },
+                  {
+                    "slot_id": "slt_d7c3e2e779a049199a80",
+                    "exercise_id": "ex_cable_lateral_raise",
+                    "exercise_name": "Cable Lateral Raise"
+                  },
+                  {
+                    "slot_id": "slt_c5460ca94a704a39bd7d",
+                    "exercise_id": "ex_cable_crunch",
+                    "exercise_name": "Cable Crunch"
+                  }
+                ]
+              }
+            ]
+          },
+          "warnings": []
+        }
+      }
+    ]
+  }
+}

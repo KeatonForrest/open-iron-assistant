@@ -1,0 +1,118 @@
+{
+  "toolInput": {},
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_c93e5219f5f74c718b29",
+      "data": {
+        "timezone": "America/Los_Angeles",
+        "exercise_id": "ex_bb_incline_bench",
+        "period": {
+          "from_date": "2026-10-19",
+          "to_date": "2026-11-29",
+          "weeks": 6
+        },
+        "weeks": [
+          {
+            "from_date": "2026-10-19",
+            "to_date": "2026-10-25",
+            "workouts": 0,
+            "direct_sets": {}
+          },
+          {
+            "from_date": "2026-10-26",
+            "to_date": "2026-11-01",
+            "workouts": 0,
+            "direct_sets": {}
+          },
+          {
+            "from_date": "2026-11-02",
+            "to_date": "2026-11-08",
+            "workouts": 1,
+            "direct_sets": {
+              "chest": 3
+            }
+          },
+          {
+            "from_date": "2026-11-09",
+            "to_date": "2026-11-15",
+            "workouts": 1,
+            "direct_sets": {
+              "chest": 3
+            }
+          },
+          {
+            "from_date": "2026-11-16",
+            "to_date": "2026-11-22",
+            "workouts": 1,
+            "direct_sets": {
+              "chest": 3
+            }
+          },
+          {
+            "from_date": "2026-11-23",
+            "to_date": "2026-11-29",
+            "workouts": 1,
+            "direct_sets": {
+              "chest": 3
+            }
+          }
+        ],
+        "exercises": [
+          {
+            "exercise_id": "ex_bb_incline_bench",
+            "exercise_name": "Incline Barbell Bench Press",
+            "load_basis": "total_external",
+            "unit": "lb",
+            "work_sets": 12,
+            "best": {
+              "value": 55,
+              "reps": 8,
+              "local_date": "2026-11-26"
+            },
+            "by_week": [
+              null,
+              null,
+              {
+                "value": 40,
+                "reps": 8,
+                "local_date": "2026-11-05"
+              },
+              {
+                "value": 45,
+                "reps": 6,
+                "local_date": "2026-11-12"
+              },
+              {
+                "value": 50,
+                "reps": 7,
+                "local_date": "2026-11-19"
+              },
+              {
+                "value": 55,
+                "reps": 8,
+                "local_date": "2026-11-26"
+              }
+            ]
+          }
+        ],
+        "other_sets": {},
+        "not_completed_sets": 0,
+        "sessions": null,
+        "prescribed_vs_performed": null
+      },
+      "warnings": []
+    }
+  },
+  "hostContext": {
+    "toolInfo": {
+      "tool": {
+        "name": "training_summary",
+        "inputSchema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

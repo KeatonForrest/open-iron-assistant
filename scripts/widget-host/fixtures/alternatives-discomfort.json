@@ -1,0 +1,132 @@
+{
+  "toolInput": {},
+  "toolResult": {
+    "envelope": {
+      "ok": true,
+      "schema_version": "1.0",
+      "request_id": "req_375e7a0cef8040a88fad",
+      "data": {
+        "original": {
+          "id": "ex_bb_bench",
+          "name": "Barbell Bench Press",
+          "implement": "barbell",
+          "pattern": "horizontal_press",
+          "primary": [
+            "chest"
+          ],
+          "default_load_basis": "total_external"
+        },
+        "goal_used": "hypertrophy",
+        "equipment_source": "profile",
+        "policy_version": "substitution-v1",
+        "alternatives": [
+          {
+            "exercise": {
+              "id": "ex_machine_chest_press",
+              "name": "Machine Chest Press",
+              "implement": "selectorized_machine",
+              "pattern": "horizontal_press",
+              "primary": [
+                "chest"
+              ],
+              "default_load_basis": "machine_display"
+            },
+            "score": 100,
+            "band": "direct",
+            "reasons": [
+              "Trains chest as a main target",
+              "Same movement (horizontal press)",
+              "Uses equipment you have"
+            ],
+            "tradeoffs": [
+              "Fixed path: less balance demand"
+            ],
+            "history": null,
+            "load_guidance": "No history yet: ramp up with warm-ups and pick a working weight that fits the target reps and effort. Barbell Bench Press's weights don't carry over."
+          },
+          {
+            "exercise": {
+              "id": "ex_smith_bench",
+              "name": "Smith Machine Bench Press",
+              "implement": "smith_machine",
+              "pattern": "horizontal_press",
+              "primary": [
+                "chest"
+              ],
+              "default_load_basis": "total_external"
+            },
+            "score": 100,
+            "band": "direct",
+            "reasons": [
+              "Trains chest as a main target",
+              "Same movement (horizontal press)",
+              "Uses equipment you have"
+            ],
+            "tradeoffs": [
+              "Fixed path: less balance demand"
+            ],
+            "history": null,
+            "load_guidance": "No history yet: ramp up with warm-ups and pick a working weight that fits the target reps and effort. Barbell Bench Press's weights don't carry over."
+          },
+          {
+            "exercise": {
+              "id": "ex_push_up",
+              "name": "Push-Up",
+              "implement": "bodyweight",
+              "pattern": "horizontal_press",
+              "primary": [
+                "chest"
+              ],
+              "default_load_basis": "bodyweight"
+            },
+            "score": 96,
+            "band": "direct",
+            "reasons": [
+              "Trains chest as a main target",
+              "Same movement (horizontal press)",
+              "Uses equipment you have"
+            ],
+            "tradeoffs": [
+              "More balance demand"
+            ],
+            "history": null,
+            "load_guidance": "No history yet: ramp up with warm-ups and pick a working weight that fits the target reps and effort. Barbell Bench Press's weights don't carry over."
+          }
+        ],
+        "notices": [
+          {
+            "code": "DISCOMFORT_STOP",
+            "message": "Stop Barbell Bench Press for today. Lifters Ledger can't tell what's causing the discomfort, so it skips lifts that load you the same way, and these alternatives are not a treatment or a guarantee of safety: use one only if it's pain-free. If pain is sharp, getting worse, lasts more than a few days, or comes with numbness, swelling or weakness, get it checked by a doctor or physical therapist.",
+            "evidence": []
+          },
+          {
+            "code": "LOAD_NOT_TRANSFERRED",
+            "message": "Loads never carry over between exercises or machines; each alternative starts from its own history or a calibration.",
+            "evidence": [
+              "EV-HAUGEN-2023"
+            ]
+          }
+        ],
+        "swap_target": {
+          "session_id": "ses_bcbf123de3594d4f892a",
+          "exercise_occurrence_id": "sx_224fdb1539c44952a0d9"
+        },
+        "knowledge": {
+          "status": "unreviewed",
+          "note": "Exercise details (muscles, cues, classifications) were drafted with AI assistance and checked by automated tests. A qualified coach has not reviewed them yet."
+        }
+      },
+      "warnings": []
+    }
+  },
+  "hostContext": {
+    "toolInfo": {
+      "tool": {
+        "name": "exercise_substitute",
+        "inputSchema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}
