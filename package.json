@@ -1,6 +1,6 @@
 {
   "name": "openiron",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Open Iron Assistant, the open-source code behind Lifters Ledger: a strength-training record that lifters use through their AI assistant, served as a remote MCP server on Cloudflare Workers.",
   "license": "Apache-2.0",
   "private": true,

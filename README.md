@@ -7,10 +7,12 @@ a remote [MCP](https://modelcontextprotocol.io/) server, and the assistant calls
 of truth: the assistant interprets what you say, and the server checks it, applies the rules and
 stores the facts.
 
-- **Status:** early. One maintainer runs a hosted copy for invited lifters and develops it here.
-  Expect breaking changes before 1.0.
-- **Hosted instance:** by invitation only (see [Hosted instance](#hosted-instance)).
-- **Self-hosting:** supported on your own Cloudflare account: [docs/self-hosting.md](docs/self-hosting.md).
+- **The code is open to everyone.** Download it, fork it and run your own copy on your own
+  Cloudflare account: [docs/self-hosting.md](docs/self-hosting.md). On your copy, you decide who
+  can sign in.
+- **The maintainer's hosted copy, Lifters Ledger, is invite-only** (see
+  [Hosted instance](#hosted-instance)).
+- **Status:** early, with one maintainer. Expect breaking changes before 1.0.
 - **License:** Apache-2.0. The name is not licensed with the code: [License and trademarks](#license-and-trademarks).
 
 ## The problem it solves
@@ -54,8 +56,8 @@ Dynamic Client Registration as a fallback).
 - **No progression yet.** Programs give targets and starting weights, but they don't yet adapt
   to what you logged. History import and plate math are also not built.
 - **Google sign-in only.** No other identity provider is built in.
-- **Invite list.** Only the emails on the operator's list can sign in (on the hosted instance and
-  on any self-hosted copy). There is no sign-up flow.
+- **No sign-up flow.** Whoever runs a copy lists the Google accounts that may sign in
+  (`ALLOWED_EMAILS`); a stranger can't create an account. On your own copy, that list is yours.
 - **Cloudflare only.** The server is a Cloudflare Worker with D1 and KV; it does not run on other
   platforms without porting.
 - **Rate limits are per location.** Cloudflare's rate-limit counters are kept per Cloudflare
@@ -81,11 +83,11 @@ More in [docs/architecture.md](docs/architecture.md); words used in the code are
 ## Hosted instance
 
 The maintainer runs a hosted copy, Lifters Ledger, at `https://liftersledger.knurling.dev/mcp`.
-**Access is by invitation only,** for people the maintainer knows: an account whose email is not
-on the invite list cannot sign in, and nothing else in this repository changes that. There is no
-request form.
-To use Open Iron Assistant yourself, fork this repository and run your own copy
-([Self-hosting](#self-hosting)).
+It is invite-only, for people the maintainer knows. There is no request form, and an account
+that isn't on its list can't sign in.
+
+To use the software yourself, run your own copy ([Self-hosting](#self-hosting)). It is the same
+code, and you decide who can sign in.
 
 The hosted instance is operated by Keaton Forrest (Knurling). A copy you run yourself is operated
 by you, and you are responsible for its users' data.

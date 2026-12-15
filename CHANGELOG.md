@@ -3,6 +3,11 @@
 Notable changes to Open Iron Assistant. Versions follow [Semantic Versioning](https://semver.org/);
 before 1.0, a minor version may break things, and the entry says how.
 
+## 0.3.1
+
+- README: says plainly that the code is open to everyone, and that only the maintainer's hosted
+  copy is invite-only. No code changes.
+
 ## 0.3.0
 
 The project is now called Open Iron Assistant, and the repository moved to
